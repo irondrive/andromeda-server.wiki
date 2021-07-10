@@ -4,7 +4,7 @@ Use the `server dbconf`, `server install`, and `server upgrade` functions. See t
 
 ## App Management
 
-Functions are provided to enable and disable individual apps. The server app itself cannot be disabled, but its code folder can be removed entirely if desired.  To list all apps that exist on disk, use `server listapps`.  `server enableapp` and `server disableapp` enable/disable apps.  
+Functions are provided to enable and disable individual apps. The server app itself cannot be disabled, but its code folder can be removed entirely if desired.  To list all apps that exist on disk, use `server listapps`.  To enable/disable an app, use `server enableapp` and `server disableapp`.  
 
 ## Error Logging
 
