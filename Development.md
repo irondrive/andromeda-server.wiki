@@ -14,4 +14,4 @@ Andromeda follows the standard major.minor.patch version scheme.
 * New minor versions may introduce new (optional) features but may not break APIs.
 * New major versions may remove or change APIs (no restrictions).
 
-Client programs must support the major version exactly. They should work with newer minor versions than they explicitly support, just without the newer functionality.  Server patch versions are not revealed to non-admin users.
+The rules apply to both internal and external APIs.  External client programs must support the major version exactly. They should work with newer minor versions than they explicitly support, just without the newer functionality.  Server patch versions are not revealed to non-admin users.
