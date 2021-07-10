@@ -1,4 +1,4 @@
-### Generated API documentation
+### Generated Documentation
 * [Repository](https://github.com/lightray22/andromeda-server-docs)
 * [Doctum Output](https://lightray22.github.io/andromeda-server-docs/doctum_build)
 * [PhpDocumentor Output](https://lightray22.github.io/andromeda-server-docs/phpdoc)
