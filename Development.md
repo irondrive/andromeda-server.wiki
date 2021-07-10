@@ -3,7 +3,7 @@
 * [Doctum Output](https://lightray22.github.io/andromeda-server-docs/doctum_build)
 * [PhpDocumentor Output](https://lightray22.github.io/andromeda-server-docs/phpdoc)
 
-The API documentation is generated using the tools/mkdocs script.
+The API documentation is generated using the `tools/mkdocs` script.
 
 ## Versioning Scheme
 Andromeda follows the standard major.minor.patch version scheme.  
