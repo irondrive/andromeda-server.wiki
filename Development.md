@@ -1,6 +1,6 @@
 ### Generated API documentation
-[The Repo](https://github.com/lightray22/andromeda-server-docs)
-[Website](https://lightray22.github.io/andromeda-server-docs)
+* [Repository](https://github.com/lightray22/andromeda-server-docs)
+* [Website](https://lightray22.github.io/andromeda-server-docs)
 
 Docs generated either by phpDocumentor or docturn can be viewed.
 
