@@ -2,7 +2,7 @@ All API calls and their parameters are documented via the `server usage` command
 
 For example the `accounts getaccount` function is listed [here](https://lightray22.github.io/andromeda-server-docs/doctum_build/Andromeda/Apps/Accounts/AccountsApp.html#method_GetAccount). It mentions that it returns an `Account` object and links to `Account::GetClientObject` [here](https://lightray22.github.io/andromeda-server-docs/doctum_build/Andromeda/Apps/Accounts/Account.html#method_GetClientObject), where the actual JSON output format is listed.
 
-## Detailed App Documentation
+## App Details
 * [[Server App|Server App]]
 * [[Accounts App|Accounts App]]
 * [[Files App|Files App]]
