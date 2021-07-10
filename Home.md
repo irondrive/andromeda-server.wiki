@@ -1,1 +1,2 @@
-Welcome to the andromeda-server wiki!
+### Detailed API Documentation
+*[Server App](Server App)
