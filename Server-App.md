@@ -15,5 +15,5 @@ Functions are provided to enable and disable individual apps. The server app its
 ## Other Config
 
 ## Other Functions
-* `server phpinfo` displays phpinfo()
+* `server phpinfo` displays `phpinfo()`
 * `server serverinfo` shows PHP `$_SERVER`, `uname()` and database info
