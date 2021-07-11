@@ -1,3 +1,7 @@
+The server app is for framework-specific administration tasks.
+
+The `server getconfig` command gets config while `server setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their versions.
+
 ## Install/Upgrade
 
 Use the `server dbconf` to generate database config and `server install` to install the database tables.  
