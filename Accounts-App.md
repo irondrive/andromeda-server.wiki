@@ -16,6 +16,8 @@ TODO setfullname also
 
 This section handles the user-facing API for signing in/out.
 
+TODO mention basic-auth
+
 ### Password Recovery
 
 ### Account Cryptography
