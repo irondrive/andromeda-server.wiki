@@ -12,9 +12,7 @@ Andromeda provides comprehensive debugging and error logging.  Use `server setco
 
 For 500-code server errors only, debug can also be logged to the database or to a file.  To enable/disable the database log, use `server setconfig --debug_dblog bool`.  To enable/disable the file log (`errors.log`), use `server setconfig --debug_filelog bool`.  A data directory must be configured for the file log.  
 
-Use the `server geterrors` and `server counterrors` commands to view error log entries. The various flags enable filtering output.
-
-Debug output over HTTP must be explicitly enabled no matter the configured debug level.  Use `server setconfig --debug_http bool` to change it.  The defaults are debug level 1 (basic errors only), log to DB enabled, file log disabled, HTTP output disabled.
+Use the `server geterrors` and `server counterrors` commands to view error log entries. The various flags enable filtering output. Debug output over HTTP must be explicitly enabled no matter the configured debug level.  Use `server setconfig --debug_http bool` to change it.  The defaults are debug level 1 (basic errors only), log to DB enabled, file log disabled, HTTP output disabled.
 
 ## Access Logging
 
