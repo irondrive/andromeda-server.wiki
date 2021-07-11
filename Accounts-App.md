@@ -38,7 +38,8 @@ After installing the server and creating an admin account named admin, we can ru
 
 The example output is:
 
-```Array
+```
+Array
 (
     [ok] => 1
     [code] => 200
@@ -81,12 +82,10 @@ The example output is:
                     [contacts] => Array
                         (
                         )
-
                 )
-
         )
-
-)```
+)
+```
 
 To be authenticated from CLI we can then run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.
 
