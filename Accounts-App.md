@@ -1,10 +1,12 @@
-The accounts app handles user account and privilege management.  It provides an authentication service that other apps can use.  It also keeps track of user contact information, and provides two-factor authentication, account-based server-side cryptography, multi-client/session management, and granular per-account/per-group configuration.  Authentication can be done via external authentication services. 
+The accounts app handles user account and privilege management.  It provides an authentication service that other apps can use.  It also keeps track of user contact information, and provides two-factor authentication, account-based server-side cryptography, multi-client/session management, and granular per-account/per-group configuration.  Authentication can be done via external authentication services. Accounts can either be administrators or standard users.
 
-The accounts app also has `accounts getconfig` and `accounts setconfig` functions for global config.  Most "granular" properties (non-global) can be set for individual accounts or groups, using the `accounts setaccountprops` and `accounts setgroupprops` commands.  Unauthenticated users may view a subset of the current global config (e.g. whether account creation is enabled).  Accounts can either be administrators or standard users.
+## Configuration
+
+Configuration is separated into global and granular (per-account or per-group) config.  Most config is granular.  The functions `accounts getconfig` and `accounts setconfig` handle global config.  Unauthenticated users may view a subset of the current global config (e.g. whether account creation is enabled).  The `accounts getaccount` command is used to show granular config, compiling all applicable account/group config together into a single set of "effective" config.  Granular config is set using `accounts setaccountprops` and `accounts setgroupprops` functions (admin only).  
 
 ## User Functions
 
-The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, calculated granular config (per-group config is not visible to standard users), etc.
+The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, compiled granular config, etc.
 
 ### Account Creation
 
@@ -34,7 +36,7 @@ TODO mention basic-auth
 
 ### Account/Group Search
 
-Authenticated users can search for other accounts or groups using the `accounts searchaccounts` or `accounts searchgroups` commands, e.g. to facilitate sharing content.  This can be enabled/disabled by the granular `accountsearch` and `groupsearch` config.  These configs also control the minimum number of characters required to be input before matches will start being returned.  The `accounts getaccount` command also allows fetching info for other accounts if you give it the account's ID.  
+Authenticated users can search for other accounts or groups using the `accounts searchaccounts` or `accounts searchgroups` commands, e.g. to facilitate sharing content.  This can be enabled/disabled by the granular `accountsearch` and `groupsearch` config.  These configs also control the minimum number of characters required to be input before matches will start being returned.  Searches can match an account's username, full name, or public contact infos.  The `accounts getaccount` command also allows fetching basic info for other accounts from their ID.  
 
 ## Administration
 
