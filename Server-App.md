@@ -28,6 +28,12 @@ Each access log entry is stored in three separate objects.  There is the request
 
 ## Emailer Config
 
+The Andromeda core provides configuration and facilities for outgoing email using PHPMailer.  The framework itself does not use the outgoing email, but apps may (file sharing, password resets, etc).  Multiple emailers can be configured, and they will be used randomly.  The `server getmailers` command shows the currently configured emailers and their IDs.  The `server deletemailer` command can remove them by ID.
+
+The `server createmailer` command is used to configure an emailer.  If using SMTP, an individual emailer can also be mapped to multiple hosts.  In that case, each will be tried before failing.  The command syntax looks confusing but is saying that to configure SMTP with a single host, use the `--host --port --proto` switches, while to configure with multiple hosts, use `--hosts` with a JSON array containing objects with each of those keys.  For example to configure SMTP to try both test.com and test2.com, you would use `--hosts "[{'host':'test.com'},{'host':'test2.com'}]".
+
+The `server testmail` command is used to test configured emailers by sending a test email (optionally with a specific emailer ID and destination address). Email can also be disabled globally using the `server setconfig --email bool` command (default is enabled).  
+
 ## Other Config
 
 ## Other Functions
