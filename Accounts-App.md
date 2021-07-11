@@ -24,9 +24,71 @@ Accounts also have an optional `fullname` property. This is the owner's full "re
 
 ### Clients and Sessions
 
-This section handles the user-facing API for signing in/out.
+Sessions are the mechanism through which requests are authenticated as corresponding to accounts.  Sessions have a corresponding Client registration.  Client applications are meant to register as a client, then create/delete sessions using the same client registration each time.  Re-using the client registration allows bypassing two factor authentication, and better enables users to track them (they can be named).  
 
-TODO mention basic-auth
+To create a new session (or both a client and a session), use the `accounts createsession` command.  The command takes an optional `authsource` parameter describing what authentication service to sign in to (see the admin section on external authentication).  The standard parameters are `username` and `auth_password`.  You can also sign into an account using any of its registered contact infos.  If you are reusing an existing client, use the `auth_clientid` and `auth_clientkey` parameters, else a new one will be created.  In that case, either an `auth_twofactor` code or a `recoverykey` will be required (if configured).  The command returns the Account and Client object that you logged into.  The `client` field will contain the client ID and key, while the `client.session` field will contain the session ID and key.
+
+To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL. 
+
+#### Full Example
+
+After installing the server and creating an admin account named admin, we can run the following command:
+
+```./andromeda accounts createsession --username admin --auth_password password```
+
+The example output is:
+
+```Array
+(
+    [ok] => 1
+    [code] => 200
+    [appdata] => Array
+        (
+            [client] => Array
+                (
+                    [id] => 7u8tig1j8f2k
+                    [name] =>
+                    [lastaddr] => CLI DEVELOPMENT
+                    [useragent] => CLI Windows_NT
+                    [dates] => Array
+                        (
+                            [created] => 1626041493.4074
+                            [loggedon] => 1626041493.4074
+                            [active] => 1626041493.4074
+                        )
+
+                    [session] => Array
+                        (
+                            [authkey] => dgkz5c9nsabm33qh6vytskh41jcqm531
+                            [id] => 7coiiks8t2gk
+                            [client] => 7u8tig1j8f2k
+                            [dates] => Array
+                                (
+                                    [created] => 1626041493.4074
+                                    [active] => 0
+                                )
+
+                        )
+
+                    [authkey] => ii2h4h2zd_23k0w9u6gvfenm8xgt2ui0
+                )
+
+            [account] => Array
+                (
+                    [id] => 4j6p730_54sa
+                    [username] => admin
+                    [dispname] => admin
+                    [contacts] => Array
+                        (
+                        )
+
+                )
+
+        )
+
+)```
+
+To be authenticated from CLI we can then run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.
 
 ### Password Recovery
 
