@@ -28,7 +28,7 @@ Sessions are the mechanism through which requests are authenticated as correspon
 
 To create a new session (or both a client and a session), use the `accounts createsession` command.  The command takes an optional `authsource` parameter describing what authentication service to sign in to (see the admin section on external authentication).  The standard parameters are `username` and `auth_password`.  You can also sign into an account using any of its registered contact infos.  If you are reusing an existing client, use the `auth_clientid` and `auth_clientkey` parameters, else a new one will be created.  In that case, either an `auth_twofactor` code or a `recoverykey` will be required (if configured).  The command returns the Account and Client object that you logged into.  The `client` field will contain the client ID and key, while the `client.session` field will contain the session ID and key.
 
-To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  Although CLI is considered "privileged" for some operations, programming considerations dictate that a session must still be used for most privileged accesses.
+To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  Although CLI is considered "privileged" for some operations, programming limitations dictate that a session must still be used for most others.
 
 #### Full Example
 
