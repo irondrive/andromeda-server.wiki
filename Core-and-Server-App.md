@@ -26,7 +26,7 @@ Use the `server geterrors` and `server counterrors` commands to view error log e
 
 ## Access Logging
 
-Andromeda provides comprehensive access logging.  The logs provide info including time of request, IP address, user agent, response code, action performed, and specific input parameters.  Apps can add to the access log with app-specific information (e.g. account or file IDs) and decide which input parameters are safe to log.  The access log can either be output to the database (`server setconfig --requestlog_db bool`) or to a file (`server setconfig --requestlog_file bool`) in (`access.log`). The defaults are both the database and file-based access logs disabled.
+Andromeda provides comprehensive access logging.  The logs provide info including time of request, IP address, user agent, response code, action performed, and specific input parameters.  Client errors are logged in the access log, server errors are logged in the error log. Apps can add to the access log with app-specific information (e.g. account or file IDs) and decide which input parameters are safe to log.  The access log can either be output to the database (`server setconfig --requestlog_db bool`) or to a file (`server setconfig --requestlog_file bool`) in (`access.log`). The defaults are both the database and file-based access logs disabled.
 
 Select input parameters are only logged if enabled. Use `server requestlog_details` to configure it.  Details `none` never logs input parameters.  Details `basic` enables basic logging of critical parameters (e.g. the username for a session creation).  Details `full` allows apps to log more detailed but less critical information (e.g. the name of a created group). The default details level if enabled is basic.
 
