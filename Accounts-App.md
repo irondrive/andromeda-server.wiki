@@ -20,10 +20,6 @@ Additional contacts can be created using `accounts createcontact`, and existing 
 
 Accounts also have an optional `fullname` property. This is the owner's full "real" name and can be used in place of usernames in GUIs if it is populated.  It can also be used to search for the account.
 
-### Account Search
-
-Users 
-
 ### Clients and Sessions
 
 This section handles the user-facing API for signing in/out.
@@ -36,19 +32,24 @@ TODO mention basic-auth
 
 ### Two Factor Authentication
 
-TODO other users of GetAccount
+### Account/Group Search
+
+Authenticated users can search for other accounts or groups using the `accounts searchaccounts` or `accounts searchgroups` commands, e.g. to facilitate sharing content.  This can be enabled/disabled by the granular `accountsearch` and `groupsearch` config.  These configs also control the minimum number of characters required to be input before matches will start being returned.  The `accounts getaccount` command also allows fetching info for other accounts if you give it the account's ID.  
 
 ## Administration
 
 TODO sudo-user
+TODO other users of GetAccount
+
+### Global Config
 
 ### Account Groups
 
-### Account/Group Config
+### Granular Config
 
 ### External Authentication
 
 ### Account Whitelist
 
-### Other Config
 
+TODO all config defaults
