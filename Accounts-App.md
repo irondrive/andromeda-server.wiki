@@ -4,7 +4,7 @@ The accounts app also has `accounts getconfig` and `accounts setconfig` function
 
 ## User Functions
 
-The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, effective config, etc.
+The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, calculated granular config (per-group config is not visible to standard users), etc.
 
 ### Account Creation
 
