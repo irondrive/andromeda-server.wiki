@@ -1,16 +1,28 @@
 The accounts app handles user account and privilege management.  It provides an authentication service that other apps can use.  It also keeps track of user contact information, and provides two-factor authentication, account-based server-side cryptography, multi-client/session management, and granular per-account/per-group configuration.  Authentication can be done via external authentication services. 
 
+The accounts app also has `accounts getconfig` and `accounts setconfig` functions for global config.  Most "granular" properties (non-global) can be set for individual accounts or groups, using the `accounts setaccountprops` and `accounts setgroupprops` commands.  Unauthenticated users may view a subset of the current global config (e.g. whether account creation is enabled).  Accounts can either be administrators or standard users.
+
 ## User Functions
 
-The primary function `accounts getaccount` with no arguments returns the Account object you were authenticated as.  If it returns null, you are unauthenticated to the server.
+The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, effective config, etc.
 
 ### Account Creation
 
+If public account creation is enabled (see global config `createaccount`), you can create an account with `accounts createaccount`. The command is always available via CLI (and offers the optional `[--admin]` flag). Otherwise only admin-created accounts can be used.  Depending on config, a user name or contact info (or both) may be required (see global config `requirecontact` and `usernameiscontact`).  The admin whitelist may enable only certain usernames to be registered (see global config `createaccount`).
+
+If the `requirecontact` config is set to `valid` then the new account's contact info will have to be validated before the account can be used.  The server will send a validation code to the contact info, which you then use with the `accounts verifycontact` function to enable the account.
+
 ### Contact Information
 
-TODO setfullname also
+Depending on config, contact information may be stored for accounts.  This enables functions such as password recovery, admin messaging, file sharing etc.  The only supported contact info type is currently email.
+
+Additional contacts can be created using `accounts createcontact`, and existing ones can be removed with `accounts deletecontact`.  The contact `usefrom` property determines whether it should be used as the 'from' address when sending a message from this account (e.g. file sharing).  The `public` property determines whether this contact info can be used by other users to search for this account.
+
+Accounts also have an optional `fullname` property. This is the owner's full "real" name and can be used in place of usernames in GUIs if it is populated.  It can also be used to search for the account.
 
 ### Account Search
+
+Users 
 
 ### Clients and Sessions
 
