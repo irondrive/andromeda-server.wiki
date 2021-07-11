@@ -1,6 +1,8 @@
 ## Install/Upgrade
 
-Use the `server dbconf` to generate database config and `server install` to install the database tables.  Use `server upgrade` to run upgrade scripts. See the main README for details.
+Use the `server dbconf` to generate database config and `server install` to install the database tables.  
+
+Use `server upgrade` to run upgrade scripts. See the main README for details.
 
 ## App Management
 
