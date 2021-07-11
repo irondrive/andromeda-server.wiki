@@ -89,11 +89,11 @@ Array
 
 To be authenticated from CLI we can then run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.
 
-### Password Recovery
-
 ### Account Cryptography
 
 ### Two Factor Authentication
+
+### Password Recovery
 
 ### Account/Group Search
 
