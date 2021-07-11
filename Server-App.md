@@ -23,4 +23,4 @@ Use the `server geterrors` and `server counterrors` commands to view error log e
 ## Other Functions
 * `server phpinfo` displays the `phpinfo()` page
 * `server serverinfo` shows PHP `$_SERVER`, `uname()` and database info
-* `server random` is used as a minimal sanity check (requires CLI or debug >= 2)
+* `server random` returns a randstr and is used as a minimal sanity check (requires CLI or debug >= 2)
