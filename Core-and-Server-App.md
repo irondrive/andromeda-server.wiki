@@ -38,6 +38,8 @@ The `server testmail` command is used to test configured emailers by sending a t
 
 ## Other Config
 
+The HTTP interface can be disabled entirely, for maintenance or other tasks.  See `server setconfig --enabled bool`.  The server can also be set into read-only or dryrun mode, see `server setconfig --read_only value`.  Read-only will only allow actions that do not write to the database.  Dryrun mode (for development) allows writes but reverts all transactions rather than committing them.
+
 ## Other Functions
 * `server phpinfo` displays the `phpinfo()` page
 * `server serverinfo` shows PHP `$_SERVER`, `uname()` and database info
