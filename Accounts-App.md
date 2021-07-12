@@ -14,6 +14,8 @@ If public account creation is enabled (see global config `createaccount`), you c
 
 If the `requirecontact` config is set to `valid` then the new account's contact info will have to be validated before the account can be used.  The server will send a validation code to the contact info, which you then use with the `accounts verifycontact` function to enable the account.
 
+Accounts can be deleted permanently using the `accounts deleteaccount` function (if allowed by admin).  
+
 ### Contact Information
 
 Depending on config, contact information may be stored for accounts.  This enables functions such as password recovery, admin messaging, file sharing etc.  The only supported contact info type is currently email.
@@ -89,11 +91,23 @@ Array
 
 To be authenticated from CLI we can then run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.
 
-### Account Cryptography
+To sign out, use either the `accounts deletesession` function (if you're going to reuse the client ID), or `accounts deleteclient` (to delete both the session and the client).  The `accounts deleteallauth` function will remove all clients and sessions other than the current one.  The `accounts changepassword` function can be used to change your password when signed in.
 
 ### Two Factor Authentication
 
+Accounts can be configured to require two factor authentication (TOTP) when creating clients (and some other tasks).  To register a new two factor device, use `accounts createtwofactor`.  This will also create a set of recovery keys.  To "activate" the two factor registration, use `accounts verifytwofactor`.  The two factor will not be required when signing in until it is verified.  Any number of two factor instances can be created.  The `accounts deletetwofactor` command will delete a registered two factor.  Use `accounts createrecoverykeys` to create additional recovery keys if required.  The recovery key can be used in place of `auth_twofactor` when signing in if the two factor device is lost.
+
+### Account Cryptography
+
+Account-based server-side cryptography can be enabled for individual accounts.  If enabled, all two factor TOTP secrets will be stored encrypted in the database.  It can also be used by other apps, e.g. for files app storage credential encryption.  Encryption is done server-side, so it still requires trust in the server, but it can prevent secrets from being stolen out of the database.  
+
+The encryption scheme involves the account being assigned a "master key".  This master key can be used to encrypt values in the database, e.g. the two factor secret key.  The master key is stored in the database, wrapped by a number of "key sources".  These key sources can be the account's password, a recovery key, or a session key.  All of these are stored as hashes so the master key is not effectively not retrievable from the database.  When sessions or recovery keys are created, the master key is unlocked by the account's password and then re-wrapped with the new key.  Then when requests are made that provide the session key, crypto can be unlocked and accessed in memory for that request.
+
+To enable crypto on an account, use `accounts enablecrypto`.  This will delete all existing recovery keys and sessions other than the current one. It will also return a new set of recovery keys and re-store all two factor secrets in encrypted form.  To disable crypto, use `accounts disablecrypto`.  This function will attempt to re-store in unencrypted form all encrypted secrets in the database.
+
 ### Password Recovery
+
+Firstly, note that recovery keys are deleted after they are used (single-use).  Password recovery is done using the `accounts changepassword` function when not signed in.  This requires a recovery key.  If you don't have a recovery key, you can use the `accounts emailrecovery` function to receive a new recovery key via email.  This will NOT work if a) you don't have contact information configured or b) account crypto is enabled.  
 
 ### Account/Group Search
 
@@ -101,8 +115,7 @@ Authenticated users can search for other accounts or groups using the `accounts 
 
 ## Administration
 
-TODO sudo-user
-TODO other users of GetAccount
+Administrators can "masquerade" as other users using the `auth_sudouser` request parameter.  Set it to the ID of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
 
 ### Global Config
 
@@ -116,3 +129,4 @@ TODO other users of GetAccount
 
 
 TODO all config defaults
+TODO make sure all config is mentioned
