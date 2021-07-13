@@ -28,7 +28,9 @@ Accounts also have an optional `fullname` property. This is the owner's full "re
 
 Sessions are the mechanism through which requests are authenticated as corresponding to accounts.  Sessions have a corresponding Client registration.  Client applications are meant to register as a client, then create/delete sessions using the same client registration each time.  Re-using the client registration allows bypassing two factor authentication, and better enables users to track them (they can be named).  
 
-To create a new session (or both a client and a session), use the `accounts createsession` command.  The command takes an optional `authsource` parameter describing what authentication service to sign in to (see the admin section on external authentication).  The standard parameters are `username` and `auth_password`.  You can also sign into an account using any of its registered contact infos.  If you are reusing an existing client, use the `auth_clientid` and `auth_clientkey` parameters, else a new one will be created.  In that case, either an `auth_twofactor` code or a `recoverykey` will be required (if configured).  The command returns the Account and Client object that you logged into.  The `client` field will contain the client ID and key, while the `client.session` field will contain the session ID and key.
+To create a new session (or both a client and a session), use the `accounts createsession` command.  The standard parameters are `username` and `auth_password`, but you can also sign into an account using any of its registered contact infos.  If you are reusing an existing client, use the `auth_clientid` and `auth_clientkey` parameters, else a new one will be created.  In that case, either an `auth_twofactor` code or a `recoverykey` will be required (if configured).  The command returns the Account and Client object that you logged into.  The `client` field will contain the client ID and key, while the `client.session` field will contain the session ID and key.
+
+The `createsession` command takes an optional `authsource` parameter describing what authentication service to sign in to (see the admin section on external authentication).  The list of available auth sources can be fetched with `accounts getauthsources`.  
 
 To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  Although CLI is considered "privileged" for some operations, programming limitations dictate that a session must still be used for most others.
 
@@ -117,16 +119,50 @@ Authenticated users can search for other accounts or groups using the `accounts 
 
 Administrators can "masquerade" as other users using the `auth_sudouser` request parameter.  Set it to the ID of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
 
+The `accounts listaccounts` function lists accounts while `accounts listgroups` lists groups.  The `accounts sendmessage` function can be used to send messages to users' contact infos, even to entire groups.  
+
 ### Global Config
+
+Global config is read/set using `accounts getconfig` and `accounts setconfig`.
+
+The `--createaccount` parameter allows enabling/disabling public account creation (or allowing via the whitelist) - default is disabled.  The `--requirecontact` parameter determines whether publically created accounts must have contact info or not - default is disabled.  The `verify` setting requires that the contact is also verified before the account is enabled.  The `usernameiscontact` parameter determines whether contact info is used as a username - default is disabled.  E.g. if set to true, accounts' usernames would be their email addresses, not a separate username.  
+
+`--createdefgroup` will create a global "default" group.  All users will implicitly be a member of this group.  The default group is how you set granular config to apply globally.  There is no default group by default.  
+
+`default_auth` sets a default authentication service.  If users don't specify an authsource when creating sessions, this will be used as the default.  If not set, then local authentication (via Andromeda) is the implicit default.  
 
 ### Account Groups
 
+Accounts can be put into groups, the primary purpose of which is for granular config.  Groups can be edited, created, and deleted using `accounts creategroup`, `accounts editgroup` and `accounts deletegroup`.  The `accounts getgroup` function shows a group and its config.  Users can be added to/removed from groups using `accounts addgroupmember` and `accounts removegroupmember`.  The `accounts getmembership` function checks whether or not a group membership exists.  
+
+Groups are assigned a "priority" number that determines how config is reconciled.  When calculating an "effective" config for an account, the account's individual value is used if it is set.  If it's not set, Andromeda loops its group memberships and takes the non-null value with the highest priority.
+
+Groups are also exposed to other apps for additional functionality.  E.g. groups can be used as a share target for a user file.
+
+#### Example
+
+Account A is a member of groups X Y and Z.  We want to determine the value of 'foo'.  'foo' is set to null (not configured) for the account itself, so now we check the groups.  X is null, so it's skipped.  Y (group priority 10) is set to 5.  Z (group priority 20) is set to 3.  So we take the value from Z, and A's effective 'foo' value is 3.  
+
 ### Granular Config
+
+Use `accounts setaccountprops` to set granular config for a specific account.  Use `accounts setgroupprops` to set it for a given group.  Use `accounts getgroup` to view a group and its config, and `accounts getaccount` to view an account and its effective config.
+
+The `session_timeout` property determines how old a session is allowed to be inactive and still be valid (default null, reasonable value e.g. 60 minutes).  The `client_timeout` property determines how old a client is allowed to be inactive and still be valid (default null, reasonable value e.g. 60 days).  The `max_password_age` property determines the max age of a users' password before they are forced to change it when signing in (local auth only, default null, reasonable value e.g. 90 days).  
+
+The `max_sessions`, `max_contacts` and `max_recoverykeys` paramters determine the maximum number of allowed sessions, contact infos and recovery keys respectively for an individual account (all null by default).
+
+The `admin` parameter determines if the user is an administrator (default false).  The `disabled` parameter determines whether the account is enabled (default false).  The `forcetf` parameter, if enabled, does not allow bypassing twofactor when re-using a client ID (default is false).  The `allowcrypto` parameter determines whether server-side crypto is allowed (default true).  The `userdelete` parameter controls whether users are allowed to delete their accounts (default true).  
+
+The `accountsearch` parameter determines whether the user is allowed to search for other accounts.  It takes an int indicating the minimum number of characters that must be input before matches are returned.  The `groupsearch` parameter does the same for group search. The defaults are 3.
 
 ### External Authentication
 
+Andromeda supports signing in via external authentication services rather than using the local database.  When signing in with an external service, the account being used will be automatically created if it doesn't exist.  The account's password will not be stored in the database.  Recovery keys and account crypto work normally, but the user cannot change their password via Andromeda and `max_password_age` has no effect.  If account crypto is enabled and the user's password changes externally, they will have to additionally enter the old password when signing in so that the crypto can be re-keyed.  
+
+External authentication services must be configured by an administrator.  This is done using the `createauthsource`, `testauthsource`, `editauthsource` and `deleteauthsource` functions.  NOTE that by deleting an auth source, you will also delete all accounts that were created by signing in with that service.  There is currently no method to disable an auth source. 
+
+The currently supported backend services are FTP, IMAP and LDAP.  They are only used for username/password checks (LDAP is not integrated with groups or anything else).  
+
 ### Account Whitelist
 
-
-TODO all config defaults
-TODO make sure all config is mentioned
+If the `createaccount` config is set to `whitelist`, public account creation is enabled but only if they match a pre-defined list of admin-configured usernames or contact infos (a whitelist).  To add to or remove from the whitelist, use `accounts addwhitelist` and `accounts removewhitelist`.  To see the currently configured list, use `accounts getwhitelist`.  
