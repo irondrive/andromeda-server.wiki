@@ -24,7 +24,7 @@ Items support tracking "likes" by those with access to them.  Use the `files lik
 
 Note that if you only want the like/dislike count and not the individual objects, this information is returned in the `counters` field of the file/folder object metadata. 
 
-Items also support category tagging.  The `files tagfile`, `files tagfolder` and `files deletetag` implement this.  Tags will be used for future item-searching functionality.  
+Items also support category tagging.  The `files tagfile`, `files tagfolder` and `files deletetag` implement this.  Tags will be used for future server-side item-searching functionality.  
 
 ### Sharing and Permissions
 
