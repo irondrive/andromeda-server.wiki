@@ -2,7 +2,16 @@ The files app provides the cloud filesystem implementation.  It includes general
 
 ## User Functions
 
+### General Filesystem
+
 TODO mention the binary multi-output
+
+### Social Features
+
+### Sharing and Permissions
 
 ## Administration
 
+### Filesystems
+
+### Stats, Limits, Config
