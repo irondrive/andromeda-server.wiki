@@ -28,7 +28,7 @@ Items also support category tagging.  The `files tagfile`, `files tagfolder` and
 
 ### Sharing and Permissions
 
-Andromeda's basic permissions model gives every item a single "owner", and gives access to other users by allocating "shares".  A user can access an item if they own it or any of its parents, or if they were shared the item or any of its parents.  Shares therefore always grant cascading access to all items within a folder when the folder itself is shared.  As shared-type filesystems are common between all users that can access it, a shared filesystem with no owner is "global" and also accessible to all users.
+Andromeda's basic permissions model gives every item a single "owner", and gives access to other users by allocating "shares".  A user can access an item if they own it or any of its parents, or if they were shared the item or any of its parents.  Shares therefore always grant cascading access to all items within a folder when the folder itself is shared.  As shared-type filesystems (different meaning! see below) are common between all users that can access it, a shared filesystem with no owner is "global" and also accessible to all users.
 
 Both files and folders can be shared, either by link, or to specified users or entire groups, or to everyone on the server.  To create a share, user `files sharefile` and `files sharefolder`.  When creating a link-type share, a share ID and key will be returned.  To access the item using the share, add them to the `sid` and `skey` parameters in the request.  The `files shareinfo` function returns the item that you would be accessing with the given `sid` and `skey`.  The `files deleteshare` function deletes a share.
 
