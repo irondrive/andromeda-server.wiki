@@ -4,7 +4,7 @@ The files app provides the cloud filesystem implementation.  It includes general
 
 ### General Filesystem
 
-Andromeda functions as a hybrid object/traditional storage.  Everything is generally referenced by its object ID, but the traditional folder hierarchy still exists.  Files and folders collectively are often referred to as "items".  The folder hierarchy is defined by all items (other than the root folder) having a "parent".  
+Andromeda functions as a hybrid object/traditional storage.  Everything is generally referenced by its object ID, but the traditional folder hierarchy still exists.  Files and folders collectively are often referred to as "items".  The folder hierarchy is defined by all items (other than the root folder) having a "parent".  All items have an optional "description field" and keep track of accessed, created and modified dates. They also keep track of download count and bandwidth usage.   
 
 The `files getfolder` function lists the contents of a folder. You can specify a folder, or a filesystem to get its root, or nothing to get the root of the user's default filesystem.  The `files fileinfo` function fetches metadata for a file.  If `--details` is used, the metadata will include tags and shares. 
 
@@ -21,6 +21,8 @@ Other traditional filesystem functions include `createfolder`, `deletefile`, `de
 ### Social Features
 
 Items support tracking "likes" by those with access to them.  Use the `files likefile`, `files likefolder` functions.  A user can only like/dislike an item once of course.  Items also can have "comments" made on them.  The `files commentfile`, `files commentfolder`, `files editcomment` and `files deletecomment` functions implement comments.  Likes and comments are not automatically returned in file/folder metadata due to the potentially large number of them.  They can be fetched in smaller chunks using `files getfilelikes`, `files getfolderlikes`, `files getfilecomments` and `files getfoldercomments`.
+
+Note that if you only want the like/dislike count and not the individual objects, this information is returned in the `counters` field of the file/folder object metadata. 
 
 Items also support category tagging.  The `files tagfile`, `files tagfolder` and `files deletetag` implement this.  
 
