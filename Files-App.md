@@ -6,7 +6,7 @@ The files app provides the cloud filesystem implementation.  It includes general
 
 Andromeda functions as a hybrid object/traditional storage.  Everything is generally referenced by its object ID, but the traditional folder hierarchy still exists.  Files and folders collectively are often referred to as "items".  The folder hierarchy is defined by all items (other than the root folder) having a "parent".  
 
-The `files getfolder` function lists the contents of a folder. You can specify a folder, or a filesystem to get its root, or nothing to get the root of the user's default filesystem.  The `files fileinfo` function fetches metadata for a file.  
+The `files getfolder` function lists the contents of a folder. You can specify a folder, or a filesystem to get its root, or nothing to get the root of the user's default filesystem.  The `files fileinfo` function fetches metadata for a file.  If `--details` is used, the metadata will include tags and shares. 
 
 In order to optimize folder-based storages (like a FUSE client), the `files getitembypath` function can be used to fetch files/folders by their traditional path.  The first folder layer in the path is the list of the user's list of filesystems.  E.g. /myfs/myfolder/myitem.txt would reference a file called myitem.txt in a folder called myfolder on a filesystem called myfs.
 
@@ -20,7 +20,7 @@ Other traditional filesystem functions include `createfolder`, `deletefile`, `de
 
 ### Social Features
 
-Items support tracking "likes" by those with access to them.  Use the `files likefile`, `files likefolder` functions.  A user can only like/dislike an item once of course.  Items also can have "comments" made on them.  The `files commentfile`, `files commentfolder`, `files editcomment` and `files deletecomment` functions implement comments.  Likes and comments can also be fetched in smaller chunks using `files getfilelikes`, `files getfolderlikes`, `files getfilecomments` and `files getfoldercomments`.
+Items support tracking "likes" by those with access to them.  Use the `files likefile`, `files likefolder` functions.  A user can only like/dislike an item once of course.  Items also can have "comments" made on them.  The `files commentfile`, `files commentfolder`, `files editcomment` and `files deletecomment` functions implement comments.  Likes and comments are not automatically returned in file/folder metadata due to the potentially large number of them.  They can be fetched in smaller chunks using `files getfilelikes`, `files getfolderlikes`, `files getfilecomments` and `files getfoldercomments`.
 
 Items also support category tagging.  The `files tagfile`, `files tagfolder` and `files deletetag` implement this.  
 
