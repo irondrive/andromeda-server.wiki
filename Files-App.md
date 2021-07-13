@@ -14,4 +14,6 @@ TODO mention the binary multi-output
 
 ### Filesystems
 
+### Global Config
+
 ### Stats, Limits, Config
