@@ -4,7 +4,9 @@ The files app provides the cloud filesystem implementation.  It includes general
 
 ### General Filesystem
 
-Andromeda functions as a hybrid object/traditional storage.  Everything is generally referenced by its object ID, but the traditional folder hierarchy still exists.  Files and folders collectively are often referred to as "items".  The `files getfolder` function lists the contents of a folder. You can specify a folder, or a filesystem to get its root, or nothing to get the root of the user's default filesystem.  The `files fileinfo` function fetches metadata for a file.  
+Andromeda functions as a hybrid object/traditional storage.  Everything is generally referenced by its object ID, but the traditional folder hierarchy still exists.  Files and folders collectively are often referred to as "items".  The folder hierarchy is defined by all items (other than the root folder) having a "parent".  
+
+The `files getfolder` function lists the contents of a folder. You can specify a folder, or a filesystem to get its root, or nothing to get the root of the user's default filesystem.  The `files fileinfo` function fetches metadata for a file.  
 
 In order to optimize folder-based storages (like a FUSE client), the `files getitembypath` function can be used to fetch files/folders by their traditional path.  The first folder layer in the path is the list of the user's list of filesystems.  E.g. /myfs/myfolder/myitem.txt would reference a file called myitem.txt in a folder called myfolder on a filesystem called myfs.
 
