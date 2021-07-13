@@ -18,6 +18,8 @@ The `files writefile` function can overwrite all or part of a file.  It takes a 
 
 Other traditional filesystem functions include `createfolder`, `deletefile`, `deletefolder`, `renamefile`, `renamefolder`, `movefile`, and `movefolder`.  Copy functionality is provided by rename and move using the `--copy bool` parameter.  To copy a file to a new name, use `renamefile --copy` and to copy it to a new location, use `movefile --copy`.
 
+As Andromeda is a REST-like transactional API, there is no concept of file handles or `fopen` or any equivalent.  All writes are done without handles and are committed immediately.  
+
 ### Social Features
 
 Items support tracking "likes" by those with access to them.  Use the `files likefile`, `files likefolder` functions.  A user can only like/dislike an item once of course.  Items also can have "comments" made on them.  The `files commentfile`, `files commentfolder`, `files editcomment` and `files deletecomment` functions implement comments.  Likes and comments are not automatically returned in file/folder metadata due to the potentially large number of them.  They can be fetched in smaller chunks using `files getfilelikes`, `files getfolderlikes`, `files getfilecomments` and `files getfoldercomments`.
