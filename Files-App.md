@@ -34,9 +34,11 @@ Both files and folders can be shared, either by link, or to specified users or e
 
 Shares also support a few granular permissions for each.  When creating a share, the following permissions can be set. `read` controls whether a user can read a file or list the folder (default true).  `upload` controls whether a user can overwrite a file or add content to a folder (default false).  `modify` controls whether a user can write to, rename, move, or delete a file or folder (default false).  `social` controls whether a user is allowed to like an item or create comments (default true).  `reshare` controls whether a user can re-share the item with someone else (creating their own share object for it) (default false).  They would be limited to whatever permissions they were originally given.  
 
-The `keepowner` parameter controls whether new content uploaded by a user into a shared folder will be owned by that user (true), or the original owner of the folder (false).  Being the owner of the new content means they would be able to access it in perpetuity, create shares for it, etc.  To change this later, owners of a folder can "take ownership" of any content within the folder, using the `files ownfile` and `files ownfolder` functions.  Any permissions of a share can be edited later with `files editshare`. NOTE removing permissions from a share will NOT remove them from any re-shares.  
+The `keepowner` parameter controls whether new content uploaded by a user into a shared folder will be owned by that user (true - default), or the original owner of the folder (false).  Being the owner of the new content means they would be able to access it in perpetuity, create shares for it, etc.  To change this later, owners of a folder can "take ownership" of any content within the folder, using the `files ownfile` and `files ownfolder` functions.  Any permissions of a share can be edited later with `files editshare`. NOTE removing permissions from a share will NOT remove them from any re-shares.  
 
 The `listshares --mine` function lists all shares on all items owned by you.  The `listshares` function without the flag lists all shares that you are a target of (whether by account, group, or everyone).  The `listadopted` function lists all content that you own that is contained in a folder owned by someone else.
+
+Shares can also be set to require a password (`--spassword`), and can be set to expire after a set number of accesses (`--maxaccess`) or after a certain time (`--expires`).
 
 ## Administration
 
