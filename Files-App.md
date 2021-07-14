@@ -68,7 +68,9 @@ The filesystem also requires an underlying storage driver for actually storing t
 * SMB supports all functions but requires the PHP SMB (php-libsmbclient) extension.
 * SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection.  If the host key changes, Andromeda will refuse to connect.  The `--resethost` parameter can be used to reset it, and the FS metadata will show the host key.
 * FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
-* S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, Shared-type filesystems combined with S3 cannot use folders (native can).  
+* S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, Shared-type filesystems combined with S3 cannot use folders (native can). S3 also takes an import_chunksize parameter (defaults to the global RW size) which determines the size of the read/write chunks used for importing files (not much reason to change this).
+
+As the external storages can all store external authentication credentials in the database, the `--fieldcrypt` param allows encrypting these credentials using Account encryption.  This is usually username/password but SFTP also uses it for the private key and private key password.  This will only work if your account has encrypted enabled.  This will also prevent sharing any content out of the storage to other users, since they won't be able to read the authentication information.
 
 ## Administration
 
