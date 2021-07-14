@@ -64,7 +64,7 @@ The filesystem also requires an underlying storage driver for actually storing t
 
 * Local storage, of course, can only be added by administrators
 * SMB supports all functions but requires the PHP SMB (php-libsmbclient) extension.
-* SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection, and will fail if it changes.  The `--resethost` parameter can be used to reset it.  
+* SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection, and will fail if it changes.  The `--resethost` parameter can be used to reset it.  `files getfilesystem` will show the host key.
 * FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
 * S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, Shared-type filesystems combined with S3 cannot use folders (native can).  
 
