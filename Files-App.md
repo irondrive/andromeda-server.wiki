@@ -34,7 +34,7 @@ Items also support category tagging.  The `files tagfile`, `files tagfolder` and
 
 Andromeda's basic permissions model gives every item a single "owner", and gives access to other users by allocating "shares".  A user can access an item if they own it or any of its parents, or if they were shared the item or any of its parents.  Shares therefore always grant cascading access to all items within a folder when the folder itself is shared.  As shared-type filesystems (different meaning! see below) are common between all users that can access it, a shared filesystem with no owner is "global" and also accessible to all users.
 
-Both files and folders can be shared, either by link, or to specified users or entire groups, or to everyone on the server.  To create a share, use `files sharefile` and `files sharefolder`.  When creating a link-type share, a share ID and key will be returned.  To access the item using the share, add them to the `sid` and `skey` parameters in the request.  The `files shareinfo` function returns the item that you would be accessing with the given `sid` and `skey`.  The `files deleteshare` function deletes a share.
+Both files and folders can be shared, either by link, or to specified users or entire groups, or to everyone on the server.  To create a share, use `files sharefile` and `files sharefolder`.  When creating a link-type share, a share ID and key will be returned.  Links can also be sent by the server in an email to a given address. To access the item using the share, add them to the `sid` and `skey` parameters in the request.  The `files shareinfo` function returns the item that you would be accessing with the given `sid` and `skey`.  The `files deleteshare` function deletes a share.
 
 Shares also support individualized permissions.  `read` controls whether a user can read a file or list the folder (default true).  `upload` controls whether a user can overwrite a file or add content to a folder (default false).  `modify` controls whether a user can write to, rename, move, or delete a file or folder (default false).  `social` controls whether a user is allowed to like an item or create comments (default true).  `reshare` controls whether a user can re-share the item with someone else (creating their own share object for it) (default false).  They would be limited to whatever permissions they were originally given.  
 
@@ -78,4 +78,48 @@ As the external storages can all store external authentication credentials in th
 
 The `files getconfig` and `files setconfig` functions are used to get/set global files config.
 
-### Stats, Limits, Config
+The `--apiurl` parameter informs the server of its external HTTP address. This is required for link sharing via email to work.  The `--rwchunksize` parameter determines the size of the chunks read into memory before being output/written in file download and writes - default 4M.  Larger values may improve performance (to an extent) but use more RAM.  The `--crchunksize` parameter determines the default chunk size for NativeCrypt filesystems (default 128K).  The `--upload_maxsize` parameter is relayed to clients as the maximum upload file size.  Andromeda also read's PHP's `post_max_size` and `upload_max_size` and returns the smallest value.  If Nginx or something else has a max file size, set it here.  This parameter is *only* for clients and Andromeda *will not* reject uploads that exceed this value, if they make it past the web server and PHP.  
+
+### Stats, Limits, Config (Total)
+
+Andromeda supports fine-grained permissions and limitations configuration called "Limits".  Limits can apply to any individual account, group of accounts, or filesystem.  To configure a limit for an object, use the `files configlimits` command.  The permissions available (all true by default) include:
+* `--itemsharing` whether users are allowed to create shares for items
+* `--shareeveryone` whether users are allowed to share to "everyone" on the server
+* `--publicupload` whether unauthenticated people are allowed to write to shared folders via link
+* `--publicmodify` whether unauthenticated people are allowed to modify items via link
+* `--randomwrite` whether users are allowed to write to random file offsets
+
+Certain "item stats" can also be tracked if `--track_items` is enabled (default false).  If true, the object will track its total size, number of items, and shares.  The corresponding limits are only available if track_items is enabled and include (all null by default):
+* `--max_size` the maximum used storage space in bytes
+* `--max_items` the maximum number of files and folders (items)
+* `--max_shares` the maximum number of share objects
+
+Objects can also have "download stats" tracked if `--track_dlstats` is enabled (default false).  If true, the object will track its total number of public downloads (not including the owner) and bandwidth (including the owner).  These cannot be limited since that would not make sense in the context of a "forever" limit (see below).  
+
+Accounts and Groups (not filesystems) also support: 
+* `--emailshare` whether users are allowed to email share links
+* `--userstorage` whether users are allowed to add their own filesystems
+
+For groups, the `--track_items` and `--track_dlstats` have two options.  The `accounts` setting tracks stats for individual users and applies the group limit as an inherited account property.  The `wholegroup` setting tracks stats for the group as a whole and applies the limit to all of its users when the limit is reached.  For example if a group has a storage limit of 100GB and is set to `accounts`, any account that reaches 100GB in size will be restricted.  If it's set to `wholegroup`, then when the group hits 100GB including all users, all the users will be limited.  
+
+To view all limits and collected stats for an object, use `files getlimits`.  This can optionally print limits for ALL objects if none is specified.  To reset all limits and permissions to default for an object, use `files purgelimits`.
+
+#### Example
+
+One common use case is to limit every user to a maximum of 5GB of storage.  To do so you would run `files configlimits --group id --max_size 5000000000 --track_items accounts` with the ID of the global group.  
+
+### Stats, Limits, Config (Timed)
+
+Andromeda also supports a smaller set of config in the context of limits associated with time periods.  Use `files configtimedlimits` to configure one.  This requires both a) an object to limit and b) a time period to configure.  Any number of time periods can be associated with an object.
+
+These can track the same `--track_items` statistics as before, but without limits since those would not make sense in the context of a time period.  The `--track_dlstats` statistics can now be limited instead.  The `--max_pubdownloads` controls the maximum number of public downloads in the time period, while `--max_bandwidth` controls the max bandwidth used in a time period.  At the end of the time period, the object is un-limited again.  
+
+When tracking statistics for time periods, a history of kept of all previous time periods.  The `--max_stats_age` controls how long this history is kept.  `-1` indicates forever, `0` is no history, else an integer in seconds.  
+
+To view timed limits for an object, use `files gettimedlimits` and to clear them, use `files purgetimedlimits`.
+
+Gathered statistics can also be viewed using `files gettimedstatsfor` to show the history for a specific object, and `files gettimedstatsat` to show history for all objects (type or specific object must be provided) at the given timestamp.
+
+#### Example
+
+A common use case would be to limit every account to 100GB of bandwidth per month.  To configure that you would run `files configtimedlimits --group id --timeperiod 2592000 --max_bandwidth 100000000000 --track_dlstats accounts`.
