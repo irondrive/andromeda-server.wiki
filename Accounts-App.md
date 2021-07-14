@@ -101,7 +101,7 @@ Accounts can be configured to require two factor authentication (TOTP) when crea
 
 ### Account Cryptography
 
-Account-based server-side cryptography can be enabled for individual accounts.  If enabled, all two factor TOTP secrets will be stored encrypted in the database.  It can also be used by other apps, e.g. for files app storage credential encryption.  Encryption is done server-side, so it still requires trust in the server, but it can prevent secrets from being stolen out of the database.  
+Account-based server-side cryptography can be enabled for individual accounts.  If enabled, all two factor TOTP secrets will be stored encrypted in the database.  It can also be used by other apps, e.g. for files app storage credential encryption.  Encryption is done server-side, so it still requires trust in the server, but it can prevent secrets from being stolen out of the database.  libsodium's XCHACHA20POLY1305_IETF AEAD encryption is used.
 
 The encryption scheme involves the account being assigned a "master key".  This master key can be used to encrypt values in the database, e.g. the two factor secret key.  The master key is stored in the database, wrapped by a number of "key sources".  These key sources can be the account's password, a recovery key, or a session key.  All of these are stored as hashes so the master key is not effectively not retrievable from the database.  When sessions or recovery keys are created, the master key is unlocked by the account's password and then re-wrapped with the new key.  Then when requests are made that provide the session key, crypto can be unlocked and accessed in memory for that request.
 
