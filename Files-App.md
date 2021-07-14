@@ -64,7 +64,7 @@ Filesystem implementation types (`--fstype`) are `native`, `nativecrypt`, and `s
 
 The filesystem also requires an underlying storage driver for actually storing the content.  This is specified with the `--sttype` flag, and various options specific to the driver selected.  The currently supported drivers are Local, FTP, S3, SFTP, and SMB.  Each come with their own caveats.
 
-* Local storage, of course, can only be added by administrators
+* Local storage, of course, can only be added by administrators.
 * SMB supports all functions but requires the PHP SMB (php-libsmbclient) extension.
 * SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection.  If the host key changes, Andromeda will refuse to connect.  The `--resethost` parameter can be used to reset it, and the FS metadata will show the host key.
 * FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
