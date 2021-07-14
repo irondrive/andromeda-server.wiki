@@ -74,4 +74,6 @@ The filesystem also requires an underlying storage driver for actually storing t
 
 ### Global Config
 
+The `files getconfig` and `files setconfig` function are used to get/set global files config.
+
 ### Stats, Limits, Config
