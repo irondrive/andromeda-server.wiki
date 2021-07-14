@@ -42,9 +42,33 @@ The `listshares --mine` function lists all shares on all items owned by you.  Th
 
 Shares can also be set to require a password (`--spassword`), and can be set to expire after a set number of accesses (`--maxaccess`) or after a certain time (`--expires`).
 
-## Administration
-
 ### Filesystems
+
+Users can have access to multiple filesystems.  Filesystems can either have an owner, in which case they are private to that user, or have no owner, which makes them accessible to all users.  Only administrators can create a global filesystem (no owner).
+
+Filesystems are logically divided into the implementation and the backend "Storage" driver.  The `files getfilesystems` function lists the filesystems that the user has access to.  The `files getfilesystem` function returns metadata for a filesystem.  The "default" filesystem is the one with no name set (null) and will show up as "Default" in the folder hierarchy.  The `files editfilesystem` function edits a filesystem while `file deletefilesystem` removes a filesystem (and all of its content!).  Use `files createfilesystem` to create a filesystem.  
+
+Filesystem types, their storage driver types, and properties like their crypto chunksize can only be set at creation time, and never changed.  FIlesystems can be set read-only via the `--readonly` flag, which can be changed at any time.  The filesystem's name can also be changed at any time with `--name`.  
+
+#### High-level Filesystem Types
+
+Filesystem implementation types (`--fstype`) are `native`, `nativecrypt`, and `shared`.  
+
+* `Native` is the standard Andromeda filesystem type.  It uses the underlying storage only as a flat object storage, and all metadata including file names, folder structure, etc. is kept only in the database.  The database is the "authoritative" record of the filesystem, and Andromeda is the logical owner of all content.  The storage is "dedicated" to Andromeda.  This system is fast and simple as it does not have to sync with the underlying storage for every request, but content will only be accessible through Andromeda.
+* `NativeCrypt` implements an encryption layer on top of the regular `Native` type.  This is designed for use cases where an external storage (e.g. an FTP server) is not trusted.  Andromeda uses a single master key for the entire filesystem and stores it plainly in the database, so it does not protect from any attacks relating to the Andromeda server itself.  The encryption uses libsodium's XCHACHA20POLY1305_IETF authenticated encryption, which slightly increases the size of files.  Files are divided into chunks, the size of which is configurable (only at FS creation time) from 4K to 1M, defaulting to the globally configured chunk size, which itself defaults to 128K.  Chunks are encrypted and signed with the file's ID and block number.
+* `Shared` filesystems are used by Andromeda as a regular filesystem whose content is accessible outside Andromeda.  In this case the file names, folder structure are present on disk and the database acts only as a way to map this information to objects (basically a cache).  The underlying storage is considered the authoritative record and all operations will require Andromeda to re-sync with the storage.  The intended  use case for this is for making pre-existing content accessible through Andromeda - Andromeda "shares" the content with the external world.  Despite its name, this should not be used as a way to make a filesystem shared in terms of among users. The better way to do that would be to create a `--everyone` share for a native filesystem.  
+
+#### Filesystem Storage Drivers
+
+The filesystem also requires an underlying storage driver for actually storing the content.  This is specified with the `--sttype` flag, and various options specific to the driver selected.  The currently supported drivers are Local, FTP, S3, SFTP, and SMB.  Each come with their own caveats.
+
+* Local storage, of course, can only be added by administrators
+* SMB supports all functions but requires the PHP SMB (php-libsmbclient) extension.
+* SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection, and will fail if it changes.  The `--resethost` parameter can be used to reset it.  
+* FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
+* S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, Shared-type filesystems combined with S3 cannot use folders (native can).  
+
+## Administration
 
 ### Global Config
 
