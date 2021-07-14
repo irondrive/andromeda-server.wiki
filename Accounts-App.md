@@ -161,7 +161,7 @@ Andromeda supports signing in via external authentication services rather than u
 
 External authentication services must be configured by an administrator.  This is done using the `createauthsource`, `testauthsource`, `editauthsource` and `deleteauthsource` functions.  NOTE that by deleting an auth source, you will also delete all accounts that were created by signing in with that service.  There is currently no method to disable an auth source. 
 
-The currently supported backend services are FTP, IMAP and LDAP.  They are only used for username/password checks (LDAP is not integrated with groups or anything else).  
+The currently supported backend services are FTP, IMAP and LDAP.  They are only used for username/password checks (LDAP is not integrated with groups or anything else).  They require the PHP-FTP, PHP-IMAP and PHP-LDAP extensions respectively.  
 
 ### Account Whitelist
 
