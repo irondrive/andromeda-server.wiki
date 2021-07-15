@@ -16,13 +16,13 @@ The rules apply to both internal and external APIs.  External client programs mu
 ## Basic Core Singletons
 `index.php` implements the basic Andromeda procedure.  It creates the `IOInterface`, `ErrorManager`, and `Main` objects, fetches input objects from the interface, runs them using `Main` and maps them to output, then commits Main and sends the output to the interface.
 
-The `Main` class is the primary API for apps and contains references for all the global core objects.  The `Main` class takes core of the database, framework config, loading apps, and multiplexing Run requests to the appropriate app.  It also has the primary commit/rollback interface.
+The `Main` class is the primary API for apps and contains references for all the global core objects.  The `Main` class takes instantiates and takes care of the database, framework config, loading apps, and multiplexing Run requests to the appropriate app.  It also has the primary commit/rollback interface.
 
 The `IOInterface` takes care of abstracting the differences between HTTP and CLI and is used for input and output handling.  The `ErrorManager` class takes care of logging exceptions to the database and handling uncaught errors and exceptions. It also provides a `LogDebug` interface for anyone in the code to log custom debug information. 
 
 Both Main and ErrorManager can be fetched anywhere in the code using the static `GetInstance`.  
 
-### The Database
+## The Database
 
 `Main` also constructs the global `ObjectDatabase`.  This is the object-oriented PDO-based database abstraction.  The basic database structure includes the `Database` class which sets up the PDO connection from config, tracks stats, and abstracts some of the differences between the different drivers.  The `ObjectDatabase` class inherits from this and provides the object-based interfaces that work between `BaseObject` and the lower level database.  All database objects inherit from `BaseObject`.  Objects represent their database fields/columns using classes in the `FieldTypes` database which all inherit from the basic `FieldTypes\Scalar`.  
 
