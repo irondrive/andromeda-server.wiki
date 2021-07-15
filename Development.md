@@ -35,3 +35,15 @@ The `scalar` field functions use FieldTypes including `Scalar` (just a plain val
 The `object` field functions deal with fields that link to other objects.  This uses the `ObjectRef` (constant type) or `ObjectPoly` (polymorphic type) FieldTypes.  Internally the linked objects ID is stored in the column. 
 
 The `objectrefs` field functions deal with fields that link to arrays of other objects.  These use the `ObjectRefs` or `ObjectJoin` types.  These require that the objects in the array "point back" at this object using their own `ObjectRef`, so this is really just a convenience field.  E.g. if A has an array of B objects it would allow doing A->GetObjectRefs('b') rather than B::LoadByA('a').  The value stored in the actual DB column is just the reference count.  `ObjectJoin` is more complicated as it implements "many-to-many" relationships, which requires a 3rd "link" table to link the objects together (e.g. this is used for accounts/groups).
+
+`StandardObject` is available and provides some convenience functions, such as always storing the `dates__created` for an object, organizing columns into some standard prefixes, and providing counter "limits" that check maximum values of counter fields.  This is optional.   
+
+## Creating an App
+
+When writing custom server side code, you'll need to create a new app.  An app named 'test' should exist as `apps/test/testApp.php`.  Apps inherit from `AppBase`.  Apps are all constructed with $API pointing to `Main` for convenience.  The basic functions your app will need to provide are `getUsage()` which returns the CLI usage strings, `getName()` which returns the app's name, and `Run()` which maps `Input` to a returned value (does the actual work).  
+
+Apps also need to have a `metadata.json` that contains a JSON object with `api-version` (the API major version this app is compatible with), `version` the version of the app, and `requires`, an array of dependency apps.  If your app wants to use the framework's action logging capabilities, `getLogClass()` should return the name of your class that inherits from `BaseAppLog`.  
+
+Your app also can implement its own commit() and rollback() routines by overriding the given stub functions.  If your app uses its own custom config, it should load it in its constructor.  In `Run()`, your app will need to switch based on the `$input->GetAction()` and then run the appropriate routine.  Any database tables your app requires should be represented with a `BaseObject`.  
+
+If your app needs exceptions, they should inherit from `ServerException` or `ClientException`.  `Crypto.php` provides a wrapper around libsodium and `Utilities.php` provides other useful tools. Remember that all input is done via the `Input` object and all output is done by returning a value in `Run()`.  Your app should never use `$_GET` or `printr` or `echo` or anything similar as this breaks CLI/HTTP abstraction.  If your app needs to do its own binary/non-JSON output, it can use the interface's `SetOutputMode()` and `RegisterOutputHandler()` - see serverApp.php `PHPInfo()` for an example.  
