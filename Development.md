@@ -20,7 +20,7 @@ The `Main` class is the primary API for apps and contains references for all the
 
 The `IOInterface` takes care of abstracting the differences between HTTP and CLI and is used for input and output handling.  The `ErrorManager` class takes care of logging exceptions to the database and handling uncaught errors and exceptions. It also provides a `LogDebug()` interface for anyone in the code to log custom debug information. 
 
-Both Main and ErrorManager can be fetched anywhere in the code using the static `GetInstance`.  
+Both Main and ErrorManager can be fetched anywhere in the code using the static `GetInstance`.  Andromeda does not support an autoloader and class files must be manually included with require_once().  
 
 ## The Database
 
