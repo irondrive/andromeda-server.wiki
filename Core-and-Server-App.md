@@ -18,6 +18,8 @@ Functions are provided to enable and disable individual apps. The server app its
 
 Some Andromeda functions (logging) require a server data directory to be configured. This directory must be readable and writable by the server and can be set or unset with the `server setconfig --datadir ?text` command.  
 
+A good example location on Linux would be `/var/log/andromeda`.  Make sure this directory is not accessible over the web!
+
 ## Error Logging
 
 Andromeda provides comprehensive debugging and error logging.  Use `server setconfig --debug type` to change the debug level permanently.  The CLI `--debug int` flag also allows changing it for just that request.  The default `errors`(1) shows a basic backtrace when an error occurs.  `development`(2) additionally shows a fuller backtrace, queries, and loaded object IDs. `sensitive`(3) shows input parameters, queries with their actual values, and function arguments.  Debug output is placed in the `debug` field of the response object.  
