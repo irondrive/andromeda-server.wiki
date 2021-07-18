@@ -22,7 +22,7 @@ The `IOInterface` takes care of abstracting the differences between HTTP and CLI
 
 Both Main and ErrorManager can be fetched anywhere in the code using the static `GetInstance`.  Andromeda does not support an autoloader and class files must be manually included with require_once().  
 
-## The Database
+## Database API
 
 `Main` also constructs the global `ObjectDatabase`.  This is the object-oriented PDO-based database abstraction.  The basic database structure includes the `Database` class which sets up the PDO connection from config, tracks stats, and abstracts some of the differences between the different drivers.  The `ObjectDatabase` class inherits from this and provides the object-based interfaces that work between `BaseObject` and the lower level database.  All database objects inherit from `BaseObject`.  Objects represent their database fields/columns using classes in the `FieldTypes` database which all inherit from the basic `FieldTypes\Scalar`.  
 
@@ -46,4 +46,30 @@ Apps also need to have a `metadata.json` that contains a JSON object with `api-v
 
 Your app also can implement its own commit() and rollback() routines by overriding the given stub functions.  If your app uses its own custom config, it should load it in its constructor.  In `Run()`, your app will need to switch based on the `$input->GetAction()` and then run the appropriate routine.  Any database tables your app requires should be represented with a `BaseObject`.  
 
-If your app needs exceptions, they should inherit from `ServerException` or `ClientException`.  `Crypto.php` provides a wrapper around libsodium and `Utilities.php` provides other useful tools. Remember that all input is done via the `Input` object and all output is done by returning a value in `Run()`.  Your app should never use `$_GET` or `printr` or `echo` or anything similar as this breaks CLI/HTTP abstraction.  If your app needs to do its own binary/non-JSON output, it can use the interface's `SetOutputMode()` and `RegisterOutputHandler()` - see serverApp.php `PHPInfo()` for an example.  
+If your app needs exceptions, they should inherit from `ServerException` or `ClientException`.  `Crypto.php` provides a wrapper around libsodium and `Utilities.php` provides other useful tools. Remember that all input is done via the `Input` object and all output is done by returning a value in `Run()`.  Your app should never use `$_GET` or `printr` or `echo` or anything similar as this breaks CLI/HTTP abstraction.  If your app needs to do its own binary/non-JSON output, it can use the interface's `SetOutputMode()` and `RegisterOutputHandler()` - see serverApp.php `PHPInfo()` for an example. 
+
+## Tools and Scripts
+
+Tools and scripts are located in the `tools/` folder and generally are meant to be run from the API root.
+
+### Database Export
+
+Development is currently done primarily with mysql and phpmyadmin.  The database is then exported into the database templates that are committed with Andromeda.  This is accomplished with the `tools/dbexport` script.  This requires `pgloader` to be installed.  The [`mysql2sqlite`](https://github.com/dumblob/mysql2sqlite) script will be downloaded automatically from github.  It assumes that MySQL uses the `root` user and Postgres uses the `postgres` user, both on localhost, and that the MySQL database name is `andromeda`.
+
+The tool works by first using `tools/pgtransfer` which uses `pgloader` to transfer the database to postgres.  Then the templates are created for core and each app using `mysqldump`, `pg_dump`, and finally `mysql2sqlite`.  
+
+### API Docs Generation
+
+Use the `tools/mkdocs` script.  This will download doctum and output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release export script, or when major changes are made.
+
+### Release Export
+
+Use the `tools/mkrelease tag` script. The first argument is the git tag to checkout.  This script will clone the API from github, checkout the given tag, remove everything development related, generate docs, and output release-ready tarballs.  
+
+## Integration Testing
+
+A python test framework is used for integration testing, located in the `tests/integration` folder.  The `tools/runtests` script will run the test suite.  The test suite will run as a consumer of the Andromeda API and check every command for expected input/output.  It checks both the AJAX and CLI interfaces and can run with all database types.  
+
+The test framework uses a `config.json` file that must be located in the `tests/integration` folder.  This config file specifies which optional components to test based on what you have available in your test environment.  `cli` determines whether to test CLI.  `ajax` gives the URL for testing via HTTP.  `sqlite`, `mysql` and `pgsql` respectively set up which databases to test with.  The objects you set them to use parameters identical to that of the `server dbconf` command, except that pgsql does NOT support persistent connections.  
+
+A minimal integration test would use `{"cli":true,"sqlite":"mytest.s3db"}`.  This will run the test suite using CLI with a local SQLite database.
