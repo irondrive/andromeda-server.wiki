@@ -60,7 +60,7 @@ The tool works by first using `tools/pgtransfer` which uses `pgloader` to transf
 
 ### API Docs Generation
 
-Use the `tools/mkdocs` script.  This will download doctum and output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release export script, or when major changes are made.
+Use the `tools/mkdocs` script.  This will download doctum and output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release process, or when major changes are made.
 
 ### Release Export
 
