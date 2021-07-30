@@ -66,9 +66,13 @@ Use the `tools/mkdocs` script.  This will download doctum and output in the docs
 
 Use the `tools/mkrelease tag` script. The first argument is the git tag to checkout.  This script will clone the API from github, checkout the given tag, remove everything development related, generate docs, and output release-ready tarballs.  
 
+## PHP Unit Testing
+
+PHPUnit is used for unit testing.  Tests are located in the `tests/phpunit` folder.  Unit tests are only used for targeted cases and do not currently have high coverage.  Most functionality is tested externally with the integration tests.  The `tools/unittests` script will run PHPUnit on every `test/phpunit` folder (core + apps).  
+
 ## Integration Testing
 
-A python test framework is used for integration testing, located in the `tests/integration` folder.  The `tools/runtests` script will run the test suite.  The test suite will run as a consumer of the Andromeda API and check every command for expected input/output.  It checks both the AJAX and CLI interfaces and can run with all database types.  
+A python test framework is used for integration testing, located in the `tests/integration` folder.  The `tools/pytests` script will run the test suite.  The test suite will run as a consumer of the Andromeda API and exhaustively check every command for expected input/output.  It checks both the AJAX and CLI interfaces and can run with all database types.  
 
 The test framework uses a `config.json` file that must be located in the `tests/integration` folder.  This config file specifies which optional components to test based on what you have available in your test environment.  `cli` determines whether to test CLI.  `ajax` gives the URL for testing via HTTP.  `sqlite`, `mysql` and `pgsql` respectively set up which databases to test with.  The objects you set them to use parameters identical to that of the `server dbconf` command, except that pgsql does NOT support persistent connections.  
 
