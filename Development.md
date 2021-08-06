@@ -7,9 +7,9 @@ The API documentation is generated using the `tools/mkdocs` script.
 ## Versioning Scheme
 Andromeda follows the standard major.minor.patch version scheme.  
 
-* New patch versions are only for bugfixes and security updates and shall not break any APIs.
-* New minor versions may introduce new (optional) features but may not break APIs.
-* New major versions may remove or change APIs (no restrictions).
+* New patch versions are only for bugfixes and security updates and shall not break any APIs or require database upgrades.
+* New minor versions may introduce new (optional) features but may not break external or core<->app APIs.  Database upgrades are allowed.
+* New major versions may remove or change APIs (no restrictions).  Database upgrades are allowed.
 
 The rules apply to both internal and external APIs.  External client programs must support the major version exactly. They should work with newer minor versions than they explicitly support, just without the newer functionality.  Server patch versions are not revealed to non-admin users.
 
