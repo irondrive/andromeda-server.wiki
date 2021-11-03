@@ -32,7 +32,7 @@ To create a new session (or both a client and a session), use the `accounts crea
 
 The `createsession` command takes an optional `authsource` parameter describing what authentication service to sign in to (see the admin section on external authentication).  The list of available auth sources can be fetched with `accounts getauthsources`.  
 
-To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  Although CLI is considered "privileged" for some operations, programming limitations dictate that a session must still be used for most others.
+To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  For CLI, you can directly specify the account to act as via the `auth_username` field, without using a session.  
 
 #### Full Example
 
@@ -91,7 +91,7 @@ Array
 )
 ```
 
-To be authenticated from CLI we can then run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.
+To be authenticated from CLI using a session, we could run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.  Operations that involve server-side crypto will require either a session to be used, or the account's password to be posted, and having a session in the environment may be easier than always including `auth_password`.
 
 To sign out, use either the `accounts deletesession` function (if you're going to reuse the client ID), or `accounts deleteclient` (to delete both the session and the client).  The `accounts deleteallauth` function will remove all clients and sessions other than the current one.  The `accounts changepassword` function can be used to change your password when signed in.
 
