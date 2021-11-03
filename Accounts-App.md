@@ -117,7 +117,7 @@ Authenticated users can search for other accounts or groups using the `accounts 
 
 ## Administration
 
-Administrators can "masquerade" as other users using the `auth_sudouser` request parameter.  Set it to the ID of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
+Administrators can "masquerade" as other users using the `auth_username` request parameter.  Set it to the username of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
 
 The `accounts listaccounts` function lists accounts while `accounts listgroups` lists groups.  The `accounts sendmessage` function can be used to send messages to users' contact infos, even to entire groups.  
 
