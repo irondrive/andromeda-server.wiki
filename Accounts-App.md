@@ -91,7 +91,7 @@ Array
 )
 ```
 
-To be authenticated from CLI using a session, we could run `export andromeda_auth_sessoinid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.  Operations that involve server-side crypto will require either a session to be used, or the account's password to be posted, and having a session in the environment may be easier than always including `auth_password`.
+To be authenticated from CLI using a session, we could run `export andromeda_auth_sessionid=7coiiks8t2gk` and `export andromeda_auth_sessionkey=dgkz5c9nsabm33qh6vytskh41jcqm531`.  Operations that involve server-side crypto will require either a session to be used, or the account's password to be posted, and having a session in the environment may be easier than always including `auth_password`.
 
 To sign out, use either the `accounts deletesession` function (if you're going to reuse the client ID), or `accounts deleteclient` (to delete both the session and the client).  The `accounts deleteallauth` function will remove all clients and sessions other than the current one.  The `accounts changepassword` function can be used to change your password when signed in.
 
