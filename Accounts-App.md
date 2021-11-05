@@ -34,7 +34,7 @@ The `createsession` command takes an optional `authsource` parameter describing 
 
 To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  
 
-When using CLI, authentication is not required.  However, some actions logically require an account to act as, which you can directly specify using `auth_username` field, without using a session.
+When using CLI, authentication is not required.  However, some actions logically require an account to act as, which you can directly specify using `auth_username` field, without using a session.  The `auth_username` field can also be used by admins over HTTP to "act as" another user.
 
 #### Full Example
 
