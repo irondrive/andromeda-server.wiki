@@ -40,7 +40,7 @@ When using CLI, authentication is not required.  However, some actions logically
 
 After installing the server and creating an admin account named admin, we can run the following command:
 
-```./andromeda accounts createsession --username admin --auth_password password```
+```./andromeda-server accounts createsession --username admin --auth_password password```
 
 The example output is:
 

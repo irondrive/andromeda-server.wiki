@@ -40,7 +40,7 @@ The `objectrefs` field functions deal with fields that link to arrays of other o
 
 ## Creating an App
 
-When writing custom server side code, you'll need to create a new app.  An app named 'test' should exist as `TestApp` in `apps/test/TestApp.php`.  Apps inherit from `AppBase`.  Apps are all constructed with $API pointing to `Main` for convenience.  The basic functions your app will need to provide are `getUsage()` which returns the CLI usage strings, `getName()` which returns the app's name, and `Run()` which maps `Input` to a returned value (does the actual work).  
+When writing custom server side code, you'll need to create a new app.  An app named 'test' should exist as `TestApp` in `Apps/Test/TestApp.php`.  Apps inherit from `AppBase`.  Apps are all constructed with $API pointing to `Main` for convenience.  The basic functions your app will need to provide are `getUsage()` which returns the CLI usage strings, `getName()` which returns the app's name, and `Run()` which maps `Input` to a returned value (does the actual work).  
 
 Apps also need to have a `metadata.json` that contains a JSON object with `api-version` (the API major version this app is compatible with), `version` the version of the app, and `requires`, an array of dependency apps.  If your app wants to use the framework's action logging capabilities, `getLogClass()` should return the name of your class that inherits from `BaseAppLog`.  
 
