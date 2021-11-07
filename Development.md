@@ -68,7 +68,7 @@ Use the `tools/mkrelease tag` script. The first argument is the git tag to check
 
 ## PHP Unit Testing
 
-PHPUnit is used for unit testing.  Tests are located in the `tests/phpunit` folders of core and apps.  Unit tests are only used for targeted cases and do not currently have high coverage.  Most functionality is tested externally with the integration tests.  The `tools/unittests` script will run PHPUnit.
+PHPUnit is used for unit testing.  Tests are located in the `_tests/phpunit` folders of core and apps.  Unit tests are only used for targeted cases and do not currently have high coverage.  Most functionality is tested externally with the integration tests.  The `tools/unittests` script will run PHPUnit.
 
 ## Integration Testing
 
