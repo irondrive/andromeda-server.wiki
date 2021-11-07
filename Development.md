@@ -50,7 +50,7 @@ If your app needs exceptions, they should inherit from `ServerException` or `Cli
 
 ## Tools and Scripts
 
-Tools and scripts are located in the `tools/` folder and generally are meant to be run from the API root.
+Tools and scripts are located in the `tools/` folder and must be run from the repository root.
 
 ### Database Export
 
