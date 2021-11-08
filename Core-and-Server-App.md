@@ -1,8 +1,8 @@
 The server app is for framework-specific administration tasks.
 
-The `server getconfig` command gets config while `server setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their versions.
+The `server getconfig` command gets config while `server setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their major/minor versions.
 
-The server app will use the accounts app for authentication if it is enabled. Otherwise it will grant admin access to CLI only and not HTTP.
+The server app will use the accounts app for authentication if it is installed and enabled. Otherwise it will grant admin access to CLI only and not HTTP.
 
 ## Install/Upgrade
 
