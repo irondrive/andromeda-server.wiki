@@ -34,7 +34,7 @@ The `createsession` command takes an optional `authsource` parameter describing 
 
 To be authenticated for subsequent requests, all requests must contain the `auth_sessionid` and `auth_sessionkey` fields.  Via HTTP, these must be in the POST body or cookies (or basic HTTP auth as username/password) and not the URL.  
 
-When using CLI, authentication is not required.  However, some actions logically require an account to act as, which you can directly specify using `auth_username` field, without using a session.  The `auth_username` field can also be used by admins over HTTP to "act as" another user.
+When using CLI, authentication is not required.  However, some actions logically require an account to act as, which you can directly specify using `auth_sudouser` field, without using a session.  The `auth_sudouser` and `auth_sudoacct` fields can also be used by authenticated admins (even over HTTP) to "act as" another user.  This is required for some commands (e.g. `deleteaccount`) that don't have a direct way for admins to specify the account to act on.  
 
 #### Full Example
 
@@ -119,7 +119,7 @@ Authenticated users can search for other accounts or groups using the `accounts 
 
 ## Administration
 
-Administrators can "masquerade" as other users using the `auth_username` request parameter.  Set it to the username of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
+Administrators can "masquerade" as other users using the `auth_sudouser` request parameter.  Set it to the username of the account you wish to impersonate, and the request will appear as if it was made by that account.  This works with any function, though you will not be able to do anything that requires unlocking the account's crypto.  This can be used e.g. to delete another account.
 
 The `accounts listaccounts` function lists accounts while `accounts listgroups` lists groups.  The `accounts sendmessage` function can be used to send messages to users' contact infos, even to entire groups.  
 

@@ -2,7 +2,7 @@ The server app is for framework-specific administration tasks.
 
 The `server getconfig` command gets config while `server setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their versions.
 
-The server app will use the accounts app if it is enabled. Otherwise it will assume that CLI is privileged and HTTP is not, since running Andromeda from the CLI entails having access to the database config file and thus full database access.
+The server app will use the accounts app for authentication if it is enabled. Otherwise it will grant admin access to CLI only and not HTTP.
 
 ## Install/Upgrade
 
