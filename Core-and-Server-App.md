@@ -1,8 +1,8 @@
 The core app is for framework-specific administration tasks.
 
-The `core getconfig` command gets config while `core setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their versions.
+The `core getconfig` command gets config while `core setconfig` changes it.  Unprivileged users are allowed to view a subset of config, including which apps are installed and their major/minor versions.
 
-The core app will use the accounts app for authentication if it is enabled. Otherwise it will grant admin access to CLI only and not HTTP.
+The core app will use the accounts app for authentication if it is installed and enabled. Otherwise it will grant admin access to CLI only and not HTTP.
 
 ## Install/Upgrade
 
@@ -46,7 +46,7 @@ The `core testmail` command is used to test configured emailers by sending a tes
 
 ## Other Config
 
-The HTTP interface can be disabled entirely, for maintenance or other tasks.  See `core setconfig --enabled bool`.  The server can also be set into read-only or dry-run mode, see `core setconfig --read_only value`.  Read-only will only allow actions that do not write to the database.  Dry-run mode pretends to allow writes but reverts all transactions rather than committing them.
+The HTTP interface can be disabled entirely, for maintenance or other tasks.  See `core setconfig --enabled bool`.  The server can also be set into read-only mode, see `core setconfig --read_only bool`.  Read-only will only allow actions that do not write to the database.
 
 ## Other Functions
 * `core phpinfo` displays the `phpinfo()` page
