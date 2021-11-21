@@ -9,7 +9,7 @@ Andromeda follows the standard major.minor.patch semantic versioning scheme.
 
 External clients need only match the major version exactly, while minor versions bring optional new features.  Non-admin external clients cannot see patch versions.  For the internal core<->app APIs, the minor version must also match exactly as minor releases _may_ change APIs.
 
-|                | Purpose | External APIs | Internal Core<->App APIs | Database Upgrade |
+|                | Purpose | External APIs | Internal APIs | Database Upgrade |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Patch Versions | Bugfixes | Unchanged | Unchanged | Not Required |
 | Minor Versions | Small Features | Unchanged | Maybe changed | Required |
