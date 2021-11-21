@@ -10,6 +10,8 @@ Use the `core dbconf` to generate database config and `core install` to install 
 
 Use `core upgrade` to run upgrade scripts. See the main README for details.
 
+Both `core install` and `core upgrade` will also install/upgrade any app that requires it.  This can be prevented with the `--noapps` flag.  Some apps may require specific arguments for install/upgrade - these can be passed directly to the core command also.
+
 ## App Management
 
 Functions are provided to enable and disable individual apps. The core app itself cannot be disabled, but its code folder can be removed entirely if desired.  To list all apps that exist on disk, use `core listapps`.  To enable/disable an app, use `core enableapp` and `core disableapp`.  
