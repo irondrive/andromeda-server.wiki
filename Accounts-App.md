@@ -4,6 +4,10 @@ The accounts app handles user account and privilege management.  It provides an 
 
 Configuration is separated into global and granular (per-account or per-group) config.  Most config is granular.  The functions `accounts getconfig` and `accounts setconfig` handle global config.  Unauthenticated users may view a subset of the current global config (e.g. whether account creation is enabled).  The `accounts getaccount` command is used to show granular config, compiling all applicable account/group config together into a single set of "effective" config.  Granular config is set using `accounts setaccountprops` and `accounts setgroupprops` functions (admin only).  
 
+## Install
+
+The accounts app allows creating an initial admin account with `--username username --password password` as part of the database installation.  This is to facilitate usage over HTTP, since creating an account without authentication would not be possible post-install over HTTP.  
+
 ## User Functions
 
 The primary function `accounts getaccount` with no arguments returns the Account object you are being authenticated as.  If it returns null, you are unauthenticated to the server.  The account object contains information pertaining to the account itself, sessions, contacts, compiled granular config, etc.
