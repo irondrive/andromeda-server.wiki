@@ -2,7 +2,7 @@ The accounts app handles user account and privilege management.  It provides an 
 
 ## Install
 
-The accounts app allows creating an initial admin account with `--username username --password password` as part of the database installation.  This is to facilitate usage over HTTP, since creating an account without authentication would not be possible post-install over HTTP.  
+The accounts app allows creating an initial admin account with `--username username --password password` as part of the database installation (`--accounts install` or `--core install`).  This is to facilitate usage over HTTP, since creating an account without authentication would not be possible post-install over HTTP.  
 
 ## Configuration
 
