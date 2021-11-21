@@ -10,11 +10,11 @@ The primary function `accounts getaccount` with no arguments returns the Account
 
 ### Account Creation
 
-If public account creation is enabled (see global config `createaccount`), you can create an account with `accounts createaccount`. The command is always available via CLI (and offers the optional `[--admin]` flag). Otherwise only admin-created accounts can be used.  Depending on config, a user name or contact info (or both) may be required (see global config `requirecontact` and `usernameiscontact`).  The admin whitelist may enable only certain usernames to be registered (see global config `createaccount`).
+If admin or if public account creation is enabled (see global config `createaccount`), you can create new accounts with `accounts createaccount`.  Admins can use `--admin` to create an admin account.  Depending on config, a user name or contact info (or both) may be required (see global config `requirecontact` and `usernameiscontact`).  The admin whitelist may enable only certain usernames to be registered (see global config `createaccount`).
 
 If the `requirecontact` config is set to `valid` then the new account's contact info will have to be validated before the account can be used.  The server will send a validation code to the contact info, which you then use with the `accounts verifycontact` function to enable the account.
 
-Accounts can be deleted permanently using the `accounts deleteaccount` function (if allowed by admin).  
+Accounts can be deleted permanently using the `accounts deleteaccount` function (if allowed by admin).  Admins can use `accounts deleteaccount` with `auth_sudouser` to delete another user's account.
 
 ### Contact Information
 
@@ -47,47 +47,40 @@ The example output is:
 ```
 Array
 (
-    [ok] => 1
-    [code] => 200
-    [appdata] => Array
+    [client] => Array
         (
-            [client] => Array
+            [id] => 7u8tig1j8f2k
+            [name] =>
+            [lastaddr] => CLI DEVELOPMENT
+            [useragent] => CLI Windows_NT
+            [dates] => Array
                 (
-                    [id] => 7u8tig1j8f2k
-                    [name] =>
-                    [lastaddr] => CLI DEVELOPMENT
-                    [useragent] => CLI Windows_NT
+                    [created] => 1626041493.4074
+                    [loggedon] => 1626041493.4074
+                    [active] => 1626041493.4074
+                )
+
+            [session] => Array
+                (
+                    [authkey] => dgkz5c9nsabm33qh6vytskh41jcqm531
+                    [id] => 7coiiks8t2gk
+                    [client] => 7u8tig1j8f2k
                     [dates] => Array
                         (
                             [created] => 1626041493.4074
-                            [loggedon] => 1626041493.4074
-                            [active] => 1626041493.4074
+                            [active] => 0
                         )
+                 )
+            [authkey] => ii2h4h2zd_23k0w9u6gvfenm8xgt2ui0
+        )
 
-                    [session] => Array
-                        (
-                            [authkey] => dgkz5c9nsabm33qh6vytskh41jcqm531
-                            [id] => 7coiiks8t2gk
-                            [client] => 7u8tig1j8f2k
-                            [dates] => Array
-                                (
-                                    [created] => 1626041493.4074
-                                    [active] => 0
-                                )
-
-                        )
-
-                    [authkey] => ii2h4h2zd_23k0w9u6gvfenm8xgt2ui0
-                )
-
-            [account] => Array
+    [account] => Array
+        (
+            [id] => 4j6p730_54sa
+            [username] => admin
+            [dispname] => admin
+            [contacts] => Array
                 (
-                    [id] => 4j6p730_54sa
-                    [username] => admin
-                    [dispname] => admin
-                    [contacts] => Array
-                        (
-                        )
                 )
         )
 )
