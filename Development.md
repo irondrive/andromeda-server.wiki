@@ -44,7 +44,7 @@ The `objectrefs` field functions deal with fields that link to arrays of other o
 
 When writing custom server side code, you'll need to create a new app.  An app named 'test' should exist as `TestApp` in `Apps/Test/TestApp.php`.  Apps inherit from `BaseApp`.  Apps are all constructed with $API pointing to `Main` for convenience.  The basic functions your app will need to provide are `getUsage()` which returns the CLI usage strings, `getName()` which returns the app's name, and `Run()` which maps `Input` to a returned value (does the actual work).  
 
-Apps also need to have a `metadata.json` that contains a JSON object with `api-version` (the API major version this app is compatible with), `version` the version of the app, and `requires`, an array of dependency apps.  If your app wants to use the framework's action logging capabilities, `getLogClass()` should return the name of your class that inherits from `BaseAppLog`.  
+Apps also need to have a `metadata.json` that contains a JSON object with `api-version` (the API major.minor version this app is compatible with), `version` the version of the app, and `requires`, an array of dependency apps.  If your app wants to use the framework's action logging capabilities, `getLogClass()` should return the name of your class that inherits from `BaseAppLog`.  
 
 Your app also can implement its own commit() and rollback() routines by overriding the given stub functions.  If your app uses its own custom config, it should load it in its constructor.  In `Run()`, your app will need to switch based on the `$input->GetAction()` and then run the appropriate routine.  Any database tables your app requires should be represented with a `BaseObject`.  
 
