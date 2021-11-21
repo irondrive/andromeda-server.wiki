@@ -46,7 +46,9 @@ When writing custom server side code, you'll need to create a new app.  An app n
 
 Apps also need to have a `metadata.json` that contains a JSON object with `api-version` (the API major.minor version this app is compatible with), `version` the version of the app, and `requires`, an array of dependency apps.  If your app wants to use the framework's action logging capabilities, `getLogClass()` should return the name of your class that inherits from `BaseAppLog`.  
 
-Your app also can implement its own commit() and rollback() routines by overriding the given stub functions.  If your app uses its own custom config, it should load it in its constructor.  In `Run()`, your app will need to switch based on the `$input->GetAction()` and then run the appropriate routine.  Any database tables your app requires should be represented with a `BaseObject`.  
+Your app also can implement its own commit() and rollback() routines by overriding the given stub functions.  In `Run()`, your app will need to switch based on the `$input->GetAction()` and then run the appropriate routine.  
+
+If your app uses database tables, it should inherit from `InstalledApp`.  This class takes care of the install and upgrade systems of the app.  The app's version must be stored in the database in a class that inherits from `BaseConfig`. Any other database tables your app requires should be represented with a `BaseObject`.  
 
 If your app needs exceptions, they should inherit from `ServerException` or `ClientException`.  `Crypto.php` provides a wrapper around libsodium and `Utilities.php` provides other useful tools. Remember that all input is done via the `Input` object and all output is done by returning a value in `Run()`.  Your app should never use `$_GET` or `printr` or `echo` or anything similar as this breaks CLI/HTTP abstraction.  If your app needs to do its own binary/non-JSON output, it can use the interface's `SetOutputMode()` and `RegisterOutputHandler()` - see CoreApp.php `PHPInfo()` for an example. 
 
