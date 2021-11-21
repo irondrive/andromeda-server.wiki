@@ -5,13 +5,15 @@
 The API documentation is generated using the `tools/mkdocs` script.
 
 ## Versioning Scheme
-Andromeda follows the standard major.minor.patch version scheme.  
+Andromeda follows the standard major.minor.patch semantic versioning scheme.
 
-* New patch versions are only for bugfixes and security updates and shall not break any APIs or require database upgrades.
-* New minor versions may introduce new (optional) features but may not break external or core<->app APIs.  Database upgrades are allowed.
-* New major versions may remove or change APIs (no restrictions).  Database upgrades are allowed.
+External clients need only match the major version exactly, while minor versions bring optional new features.  Non-admin external clients cannot see patch versions.  For the internal core<->app APIs, the minor version must also match exactly as minor releases _may_ change APIs.
 
-The rules apply to both internal and external APIs.  External client programs must support the major version exactly. They should work with newer minor versions than they explicitly support, just without the newer functionality.  Server patch versions are not revealed to non-admin users.
+|                | Purpose | External APIs | Internal Core<->App APIs | Database Upgrade |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| Patch Versions | Bugfixes | Unchanged | Unchanged | Not Required |
+| Minor Versions | Small Features | Unchanged | Maybe changed | Required |
+| Major Versions | Large Features | Likely changed | Likely changed | Required |
 
 ## Core Singletons
 `index.php` implements the basic Andromeda procedure.  It creates the `IOInterface`, `ErrorManager`, and `Main` objects, fetches input objects from the interface, runs them using `Main` and maps them to output, then commits Main and sends the output to the interface.
