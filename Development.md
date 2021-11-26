@@ -64,7 +64,7 @@ The tool works by first using `tools/pgtransfer` which uses `pgloader` to transf
 
 ### API Docs Generation
 
-Use the `tools/mkdocs` script.  This will download doctum and output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release process, or when major changes are made.
+Use the `tools/mkdocs` script.  This will output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release process, or when major changes are made.
 
 ### Release Export
 
@@ -72,7 +72,7 @@ Use the `tools/mkrelease tag` script. The first argument is the git tag to check
 
 ## PHP Unit Testing
 
-PHPUnit is used for unit testing.  Tests are located in the `_tests/phpunit` folders of core and apps.  Unit tests are only used for targeted cases and do not currently have high coverage.  Most functionality is tested externally with the integration tests.  The `tools/unittests` script will run PHPUnit.
+PHPUnit is used for unit testing.  Tests are located in any `_tests/phpunit` folders.  Unit tests are only used for targeted cases and do not currently have high coverage.  Most functionality is tested externally with the integration tests.  The `tools/unittests` script will run PHPUnit.
 
 ## Integration Testing
 
@@ -81,3 +81,7 @@ A python test framework is used for integration testing.  The `tools/pytests` sc
 The test framework uses a `pytest-config.json` file that must be located in the current working directory.  This config file specifies which optional components to test based on what you have available in your test environment.  `cli` determines whether to test CLI.  `ajax` gives the URL for testing via HTTP.  `sqlite`, `mysql` and `pgsql` respectively set up which databases to test with.  The objects you set them to use parameters identical to that of the `core dbconf` command, except that pgsql does NOT support persistent connections.  
 
 A minimal integration test would use `{"cli":true,"sqlite":"mytest.s3db"}`.  This will run the test suite using CLI with a local SQLite database.
+
+## Static Analysis
+
+The `tools/analyze` script will run PHPStan for static code analysis.
