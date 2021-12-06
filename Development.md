@@ -1,3 +1,9 @@
+## Bug Reporting
+
+Any 500 server-error response should be considered a bug and reported.  This excludes errors caught when interfacing with a badly-behaving storage backend.  By default, basic backtraces (no personal info) are logged to the database and can be viewed with the `core geterrors` command.  Bug reports made here must include the relevant error log entry if possible.
+
+See the [error logging how-to](https://github.com/lightray22/andromeda-server/wiki/Core-and-CoreApp#error-logging)
+
 ## Generated Documentation
 * [Repository](https://github.com/lightray22/andromeda-server-docs)
 * [Doctum Output](https://lightray22.github.io/andromeda-server-docs/doctum_build)
