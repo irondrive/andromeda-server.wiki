@@ -132,9 +132,9 @@ The `--createaccount` parameter allows enabling/disabling public account creatio
 
 ### Account Groups
 
-Accounts can be put into groups, the primary purpose of which is for granular config.  Groups can be edited, created, and deleted using `accounts creategroup`, `accounts editgroup` and `accounts deletegroup`.  The `accounts getgroup` function shows a group and its config.  Users can be added to/removed from groups using `accounts addgroupmember` and `accounts removegroupmember`.  The `accounts getmembership` function checks whether or not a group membership exists.  
+Accounts can be put into groups, the primary purpose of which is for inheriting granular config.  Groups can be edited, created, and deleted using `accounts creategroup`, `accounts editgroup` and `accounts deletegroup`.  The `accounts getgroup` function shows a group and its config.  Users can be added to/removed from groups using `accounts addgroupmember` and `accounts removegroupmember`.  The `accounts getmembership` function checks whether or not a group membership exists.  
 
-Groups are assigned a "priority" number that determines how config is reconciled.  When calculating an "effective" config for an account, the account's individual value is used if it is set.  If it's not set, Andromeda loops its group memberships and takes the non-null value with the highest priority.
+Groups are assigned a "priority" number that determines how config from multiple group memberships is reconciled.  When calculating an "effective" config for an account, the account's individual value is used if it is set.  If it's not set, Andromeda loops its group memberships and takes the non-null value with the highest priority.  If there is still nothing, a default is used.
 
 Groups are also exposed to other apps for additional functionality.  E.g. groups can be used as a share target for a user file.
 
