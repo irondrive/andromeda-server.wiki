@@ -112,7 +112,7 @@ Accounts and Groups (not filesystems) also support:
 * `--emailshare` whether users are allowed to email share links
 * `--userstorage` whether users are allowed to add their own filesystems
 
-For accounts/groups, the normal inheritance rules apply.  Group limits are applied to individual member users as an inherited property and do not limit the group as a whole.  For groups, the `--track_items` and `--track_dlstats` have two options.  The `accounts` setting tracks stats for individual group members only.  The 'wholegroup' setting additionally collects stats for the group as a whole.
+For accounts/groups, the normal [inheritance rules](https://github.com/lightray22/andromeda-server/wiki/Accounts-App#account-groups) apply.  Group limits are applied to individual member users as an inherited property and do not limit the group as a whole.  For groups, the `--track_items` and `--track_dlstats` have two options.  The `accounts` setting tracks stats for individual group members only.  The 'wholegroup' setting additionally collects stats for the group as a whole.
 
 To view all limits and collected stats for an object, use `files getlimits`.  This can optionally print limits for ALL objects if none is specified.  To reset all limits and permissions to default for an object, use `files purgelimits`.
 
