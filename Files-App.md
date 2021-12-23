@@ -126,7 +126,7 @@ Andromeda also supports a smaller set of config in the context of limits associa
 
 These can track the same `--track_items` statistics as before, but without limits since those would not make sense in the context of a time period.  The `--track_dlstats` statistics can now be limited instead.  The `--max_pubdownloads` controls the maximum number of public downloads in the time period, while `--max_bandwidth` controls the max bandwidth used in a time period.  At the end of the time period, the object is un-limited again.  
 
-When tracking statistics for time periods, a history is kept of stats for all previous time periods.  The `--max_stats_age` controls how long this history is kept.  `-1` indicates forever, `0` is no history, else an integer in seconds.  
+When tracking statistics for time periods, a history is kept of stats for all previous time periods.  The `--max_stats_age` controls how long this history is kept.  `-1` indicates forever, `0` is no history, else an integer in seconds.  A group's `--max_stats_age` applies to both the stats of member accounts (if inherited) as well as its own stats (if `--track_*` is `wholegroup`).  
 
 To view timed limits for an object, use `files gettimedlimits` and to clear them, use `files purgetimedlimits`.  Gathered statistics can also be viewed using `files gettimedstatsfor` to show the history for a specific object, and `files gettimedstatsat` to show history for all objects (type or specific object must be provided) at the given timestamp.
 
