@@ -48,7 +48,9 @@ Shares can also be set to require a password (`--spassword`), and can be set to 
 
 Users can have access to multiple filesystems.  Filesystems can either have an owner, in which case they are private to that user, or have no owner, which makes them accessible to all users.  Only administrators can create a global filesystem (no owner).
 
-Filesystems are logically divided into the implementation and the backend "Storage" driver.  The `files getfilesystems` function lists the filesystems that the user has access to.  The `files getfilesystem` function returns metadata for a filesystem.  The "default" filesystem is the one with no name set (null) and will show up as "Default" in the folder hierarchy.  The `files editfilesystem` function edits a filesystem while `file deletefilesystem` removes a filesystem (and all of its content!).  Use `files createfilesystem` to create a filesystem.  
+Filesystems are logically divided into the implementation and the backend "Storage" driver.  The `files getfilesystems` function lists the filesystems that the user has access to.  The `files getfilesystem` function returns metadata for a filesystem.  The "default" filesystem is the one with no name set (null) and will show up as "Default" in the folder hierarchy.  The `file deletefilesystem` function removes a filesystem and, if not `External`, deletes all of its content.
+
+Use `files createfilesystem` to create a filesystem, and  `files editfilesystem` function to edit a filesystem/
 
 Filesystem types, their storage driver types, and properties like their crypto chunksize can only be set at creation time, and never changed.  FIlesystems can be set read-only via the `--readonly` flag, which can be changed at any time.  The filesystem's name can also be changed at any time with `--name`.  
 
