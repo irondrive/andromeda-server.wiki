@@ -4,7 +4,7 @@ The `core getconfig` command gets config while `core setconfig` changes it.  Unp
 
 The core app will use the accounts app for authentication if it is installed and enabled. Otherwise it will grant admin access to CLI only and not HTTP.
 
-## Install/Upgrade
+## Install/Upgrade - TODO OUTDATED
 
 Use the `core dbconf` to generate database config and `core install` to install the database tables.  
 
@@ -14,7 +14,7 @@ Both `core install` and `core upgrade` will also install/upgrade any app that re
 
 ## App Management
 
-Functions are provided to enable and disable individual apps. The core app itself cannot be disabled, but its code folder can be removed entirely if desired.  To list all apps that exist on disk, use `core listapps`.  To enable/disable an app, use `core enableapp` and `core disableapp`.  
+Functions are provided to enable and disable individual apps. The core app itself cannot be disabled, but its code folder can be removed entirely if desired. To enable/disable an app, use `core enableapp` and `core disableapp`. To list all apps that exist on disk, use `core scanapps`. To enable all apps that exist at once, use `core scanapps --enable`.
 
 ## Data Directory
 

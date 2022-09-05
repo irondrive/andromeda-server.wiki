@@ -2,11 +2,11 @@
 
 Any code 500 server-error response should be considered a bug and reported.  This excludes errors caught when interfacing with a badly-behaving storage backends.  By default, basic backtraces (no personal info) are logged to the database and can be viewed with the `core geterrors` command.  Bug reports made here must include the relevant error log entry if possible.
 
-See the [error logging how-to](https://github.com/lightray22/andromeda-server/wiki/Core-and-CoreApp#error-logging) for more details.
+See the [error logging how-to](https://github.com/irondrive/andromeda-server/wiki/Core-and-CoreApp#error-logging) for more details.
 
 ## Generated Documentation
-* [Repository](https://github.com/lightray22/andromeda-server-docs)
-* [Doctum Output](https://lightray22.github.io/andromeda-server-docs/doctum_build)
+* [Repository](https://github.com/irondrive/andromeda-server-docs)
+* [Doctum Output](https://irondrive.github.io/andromeda-server-docs/doctum_build)
 
 The API documentation is generated using the `tools/mkdocs` script.
 
@@ -21,7 +21,7 @@ External clients need only match the major version exactly, while minor versions
 | Minor Versions | Small Features | Unchanged | Maybe changed | Required |
 | Major Versions | Large Features | Likely changed | Likely changed | Required |
 
-## Core Singletons
+## Core Singletons - TODO OUTDATED
 `index.php` implements the basic Andromeda procedure.  It creates the `IOInterface`, `ErrorManager`, and `Main` objects, fetches input objects from the interface, runs them using `Main` and maps them to output, then commits Main and sends the output to the interface.
 
 The `Main` class is the primary API for apps and contains references for all the global core objects.  The `Main` class takes instantiates and takes care of the database, framework config, loading apps, and multiplexing Run requests to the appropriate app.  It also has the primary commit/rollback interface.
@@ -30,7 +30,7 @@ The `IOInterface` takes care of abstracting the differences between HTTP and CLI
 
 Both Main and ErrorManager can be fetched anywhere in the code using the static `GetInstance`.  Andromeda does not support an autoloader and class files must be manually included with require_once().  
 
-## Database API
+## Database API - TODO OUTDATED
 
 `Main` also constructs the global `ObjectDatabase`.  This is the object-oriented PDO-based database abstraction.  The basic database structure includes the `Database` class which sets up the PDO connection from config, tracks stats, and abstracts some of the differences between the different drivers.  The `ObjectDatabase` class inherits from this and provides the object-based interfaces that work between `BaseObject` and the lower level database.  All database objects inherit from `BaseObject`.  Objects represent their database fields/columns using classes in the `FieldTypes` database which all inherit from the basic `FieldTypes\Scalar`.  
 
@@ -44,9 +44,9 @@ The `object` field functions deal with fields that link to other objects.  This 
 
 The `objectrefs` field functions deal with fields that link to arrays of other objects.  These use the `ObjectRefs` or `ObjectJoin` types.  These require that the objects in the array "point back" at this object using their own `ObjectRef`, so this is really just a convenience field.  E.g. if A has an array of B objects it would allow doing `A->GetObjectRefs('b')` rather than `B::LoadByA('a')`.  The value stored in the actual DB column is just the reference count.  `ObjectJoin` is more complicated as it implements "many-to-many" relationships, which requires a 3rd "link" table to link the objects together (e.g. this is used for accounts/groups).
 
-`StandardObject` is available and provides some convenience functions, such as always storing the `dates__created` for an object, organizing columns into some standard prefixes, and providing counter "limits" that check maximum values of counter fields.  This is optional.   
+`StandardObject` is available and provides some convenience functions, such as always storing the `date_created` for an object, organizing columns into some standard prefixes, and providing counter "limits" that check maximum values of counter fields.  This is optional.   
 
-## Creating an App
+## Creating an App - TODO OUTDATED
 
 When writing custom server side code, you'll need to create a new app.  An app named 'test' should exist as `TestApp` in `Apps/Test/TestApp.php`.  Apps inherit from `BaseApp`.  Apps are all constructed with $API pointing to `Main` for convenience.  The basic functions your app will need to provide are `getUsage()` which returns the CLI usage strings, `getName()` which returns the app's name, and `Run()` which maps `Input` to a returned value (does the actual work).  
 
@@ -70,7 +70,7 @@ The tool works by first using `tools/pgtransfer` which uses `pgloader` to transf
 
 ### API Docs Generation
 
-Use the `tools/mkdocs` script.  This will output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/lightray22/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release process, or when major changes are made.
+Use the `tools/mkdocs` script.  This will output in the docs folder, which should itself be a checkout of the [API server docs](https://github.com/irondrive/andromeda-server-docs) repository.  The resulting documentation can then be committed.  This is normally only run as part of the release process, or when major changes are made.
 
 ### Release Export
 

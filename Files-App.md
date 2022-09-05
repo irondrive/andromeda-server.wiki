@@ -84,7 +84,7 @@ The filesystem also requires an underlying storage driver for actually storing t
 * FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
 * S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, External filesystems combined with S3 cannot use folders (native can). S3 also takes an import_chunksize parameter (defaults to the global RW size) which determines the size of the read/write chunks used for importing files (not much reason to change this).
 
-As the external storages can all store external authentication credentials in the database, the `--fieldcrypt` param allows encrypting these credentials using the [Account encryption service](https://github.com/lightray22/andromeda-server/wiki/Accounts-App#account-cryptography).  FTP/SMB/SFTP use it for username/password while S3 uses it for accesskey/secretkey.  SFTP also uses it for the private key and private key password.  This will only work if your account has encryption enabled.  This will also prevent sharing any content out of the storage to other users (or via link), since they won't have the key to read the authentication information.
+As the external storages can all store external authentication credentials in the database, the `--fieldcrypt` param allows encrypting these credentials using the [Account encryption service](https://github.com/irondrive/andromeda-server/wiki/Accounts-App#account-cryptography).  FTP/SMB/SFTP use it for username/password while S3 uses it for accesskey/secretkey.  SFTP also uses it for the private key and private key password.  This will only work if your account has encryption enabled.  This will also prevent sharing any content out of the storage to other users (or via link), since they won't have the key to read the authentication information.
 
 ## Administration
 
@@ -114,7 +114,7 @@ Accounts and Groups (not filesystems) also support:
 * `--emailshare` whether users are allowed to email share links
 * `--userstorage` whether users are allowed to add their own filesystems
 
-For accounts/groups, the normal [inheritance rules](https://github.com/lightray22/andromeda-server/wiki/Accounts-App#account-groups) apply.  Group limits are applied to individual member users as an inherited property and do not limit the group as a whole.  For groups, the `--track_items` and `--track_dlstats` have two options.  The `accounts` setting tracks stats for individual group members only.  The 'wholegroup' setting additionally collects stats for the group as a whole.
+For accounts/groups, the normal [inheritance rules](https://github.com/irondrive/andromeda-server/wiki/Accounts-App#account-groups) apply.  Group limits are applied to individual member users as an inherited property and do not limit the group as a whole.  For groups, the `--track_items` and `--track_dlstats` have two options.  The `accounts` setting tracks stats for individual group members only.  The 'wholegroup' setting additionally collects stats for the group as a whole.
 
 To view all limits and collected stats for an object, use `files getlimits`.  This can optionally print limits for ALL objects if none is specified.  To reset all limits and permissions to default for an object, use `files purgelimits`.
 
