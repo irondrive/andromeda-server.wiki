@@ -40,7 +40,7 @@ Shares also support individualized permissions.  `read` controls whether a user 
 
 The `keepowner` parameter controls whether new content uploaded by a user into a shared folder will be owned by that user (true - default), or the original owner of the folder (false).  Being the owner of the new content means they would be able to access it in perpetuity, create shares for it, etc.  To change this later, owners of a folder can "take ownership" of any content within the folder, using the `files ownfile` and `files ownfolder` functions.  Any permissions of a share can be edited later with `files editshare`. NOTE removing permissions from a share will NOT remove them from any re-shares.  
 
-The `listshares --mine` function lists all shares on all items owned by you.  The `listshares` function without the flag lists all shares that you are a target of (whether by account, group, or everyone).  The `listadopted` function lists all content that you own that is contained in a folder owned by someone else.
+The `getshares --mine` function lists all shares on all items owned by you.  The `getshares` function without the flag lists all shares that you are a target of (whether by account, group, or everyone).  The `getadopted` function lists all content that you own that is contained in a folder owned by someone else.
 
 Shares can also be set to require a password (`--spassword`), and can be set to expire after a set number of accesses (`--maxaccess`) or after a certain time (`--expires`).
 
