@@ -18,8 +18,8 @@ External clients need only match the major version exactly, while minor versions
 |                | Purpose | External APIs | Internal APIs | Database Upgrade |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Patch Versions | Bugfixes | Unchanged | Unchanged | Not Required |
-| Minor Versions | Small Features | Unchanged | Maybe changed | Required |
-| Major Versions | Large Features | Likely changed | Likely changed | Required |
+| Minor Versions | Small Features | Compatible | Incompatible | Required |
+| Major Versions | Large Features | Incompatible | Incompatible | Required |
 
 ## Core Singletons - TODO OUTDATED
 `index.php` implements the basic Andromeda procedure.  It creates the `IOInterface`, `ErrorManager`, and `Main` objects, fetches input objects from the interface, runs them using `Main` and maps them to output, then commits Main and sends the output to the interface.
