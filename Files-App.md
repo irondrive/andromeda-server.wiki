@@ -83,6 +83,7 @@ The filesystem also requires an underlying storage driver for actually storing t
 * FTP does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
 * S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, External filesystems combined with S3 cannot use folders (but native can!). S3 also takes an import_chunksize parameter (defaults to the global RW size) which determines the size of the read/write chunks used for importing files (not much reason to change this).
 
+Some storages also require additional PHP extensions.
 * SMB requires the PHP smbclient extension.
 * FTP requires the PHP FTP extension.
 * S3 requires the PHP simplexml extension.
