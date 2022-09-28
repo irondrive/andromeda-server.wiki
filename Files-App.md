@@ -79,12 +79,15 @@ Note that Native/External has nothing to do with whether the content is actually
 The filesystem also requires an underlying storage driver for actually storing the content.  This is specified with the `--sttype` flag, and various options specific to the driver selected.  The currently supported drivers are Local, FTP, S3, SFTP, and SMB.  Each come with their own caveats.
 
 * Local storage, of course, can only be added by administrators.
-* SMB supports all functions but requires the PHP SMB (php-libsmbclient) extension.
-* SFTP supports all functions via phpseclib. It supports password or private key authentication.  It also keeps track of the server's key after the first connection.  If the host key changes, Andromeda will refuse to connect.  The `--resethost` parameter can be used to reset it, and the FS metadata will show the host key.
-* FTP requires the PHP FTP extension.  FTP also does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
-* S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, External filesystems combined with S3 cannot use folders (native can). S3 also takes an import_chunksize parameter (defaults to the global RW size) which determines the size of the read/write chunks used for importing files (not much reason to change this).
+* SFTP supports password or private key authentication.  It also keeps track of the server's key after the first connection.  If the host key changes, Andromeda will refuse to connect.  The `--resethost` parameter can be used to reset it, and the FS metadata will show the host key.
+* FTP does not support file copy or random file writing or truncating.  It DOES support file appending, so writes to the offset equal to a file's size (or ones that overwrite the whole file) do work.
+* S3 supports any S3-compatible storage, not just Amazon.  The major limitation with S3 is that objects are immutable.  Files cannot be written to or appended.  Since it's an object storage and doesn't support folders, External filesystems combined with S3 cannot use folders (but native can!). S3 also takes an import_chunksize parameter (defaults to the global RW size) which determines the size of the read/write chunks used for importing files (not much reason to change this).
 
-As the external storages can all store external authentication credentials in the database, the `--fieldcrypt` param allows encrypting these credentials using the [Account encryption service](https://github.com/irondrive/andromeda-server/wiki/Accounts-App#account-cryptography).  FTP/SMB/SFTP use it for username/password while S3 uses it for accesskey/secretkey.  SFTP also uses it for the private key and private key password.  This will only work if your account has encryption enabled.  This will also prevent sharing any content out of the storage to other users (or via link), since they won't have the key to read the authentication information.
+* SMB requires the PHP smbclient extension.
+* FTP requires the PHP FTP extension.
+* S3 requires the PHP simplexml extension.
+
+As the external storages can all store external authentication credentials in the database, the `--fieldcrypt` param allows encrypting these credentials using the [Account encryption service](https://github.com/irondrive/andromeda-server/wiki/Accounts-App#account-cryptography).  FTP/SMB/SFTP use it for username/password while S3 uses it for accesskey/secretkey.  SFTP also uses it for the private key and private key password.  This will only work if your account has server-side encryption enabled.  This will also prevent sharing any content out of the storage to other users (or via link), since they won't have the key to read the authentication information.
 
 ## Administration
 
