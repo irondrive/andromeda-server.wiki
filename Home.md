@@ -1,1 +1,1 @@
-The wiki is stored in-tree: [Home.md](../blob/wiki/Home.md)
+The wiki is stored in-tree: [Home.md](../blob/master/wiki/Home.md)
