@@ -1,1 +1,1 @@
-The wiki is stored in-tree: https://github.com/irondrive/andromeda-server/blob/dev/dbrevamp/wiki/Home.md
+The wiki is stored in-tree: [Home.md](../blob/wiki/Home.md)
